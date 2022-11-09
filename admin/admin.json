@@ -1,0 +1,73 @@
+{
+    "$id": "charcoal-admin",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+	"type": "object",
+	"properties": {
+		"lists": {
+			"type": "object"
+		},
+		"forms": {
+			"type": "object"
+		},
+		"form_groups": {
+			"type": "object",
+			"patternProperties": {
+				".*": {
+					"type": "object",
+					"properties": {
+						"properties": {
+							"oneOf": [
+								{"type": "array"},
+								{"type": "object"}
+							]
+						},
+						"layout": {
+							"$ref": "./layout.json"
+						}
+					}
+				}
+			}
+		},
+		"form_sidebars": {
+			"type": "object"
+		},
+		"dashboards": {
+			"type": "object",
+			"patternProperties": {
+				".*": {
+					"properties": {
+						"layout": {
+							"$ref": "./layout.json"
+						},
+						"widgets": {
+							"type": "object",
+							"patternProperties": {
+								".*": {
+									"$ref": "./widget.json"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"default_form": {
+			"type": "string"
+		},
+		"default_list": {
+			"type": "string"
+		},
+		"default_search_list": {
+			"type": "string"
+		},
+		"default_create_dashboard": {
+			"type": "string"
+		},
+		"default_edit_dashboard": {
+			"type": "string"
+		},
+		"default_collection_dashboard": {
+			"type": "string"
+		}
+	}
+}

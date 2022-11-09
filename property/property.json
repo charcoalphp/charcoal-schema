@@ -9,7 +9,7 @@
             "type": "string"
         },
         "label": {
-            "allOf": [{ "$ref": "../translatable-string.json" }],
+            "allOf": [{ "$ref": "./translatable-string.json" }],
             "description": "Label"
         },
         "l10n": {
@@ -19,7 +19,7 @@
             "type": "boolean"
         },
         "notes": {
-            "allOf": [{ "$ref": "../translatable-string.json" }]
+            "allOf": [{ "$ref": "./translatable-string.json" }]
         },
         "required": {
             "type": "boolean"

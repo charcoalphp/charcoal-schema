@@ -14,28 +14,28 @@
             "description": "Model Labels",
             "properties": {
                 "name": {
-                    "allOf": [{ "$ref": "./translatable-string.json" }]
+                    "allOf": [{ "$ref": "./property/translatable-string.json" }]
                 },
                 "singular_name": {
-                    "allOf": [{ "$ref": "./translatable-string.json" }]
+                    "allOf": [{ "$ref": "./property/translatable-string.json" }]
                 },
                 "create_item": {
-                    "allOf": [{ "$ref": "./translatable-string.json" }]
+                    "allOf": [{ "$ref": "./property/translatable-string.json" }]
                 },
                 "new_item": {
-                    "allOf": [{ "$ref": "./translatable-string.json" }]
+                    "allOf": [{ "$ref": "./property/translatable-string.json" }]
                 },
                 "view_item": {
-                    "allOf": [{ "$ref": "./translatable-string.json" }]
+                    "allOf": [{ "$ref": "./property/translatable-string.json" }]
                 },
                 "edit_item": {
-                    "allOf": [{ "$ref": "./translatable-string.json" }]
+                    "allOf": [{ "$ref": "./property/translatable-string.json" }]
                 },
                 "all_items": {
-                    "allOf": [{ "$ref": "./translatable-string.json" }]
+                    "allOf": [{ "$ref": "./property/translatable-string.json" }]
                 },
                 "menu_items": {
-                    "allOf": [{ "$ref": "./translatable-string.json" }]
+                    "allOf": [{ "$ref": "./property/translatable-string.json" }]
                 }
             }
         },
@@ -52,20 +52,20 @@
             }
         },
         "admin": {
-            "type": "object"
+            "$ref": "./admin/admin.json"
         },
         "routable": {
             "type":"object",
             "additionalProperties": false,
             "properties": {
                 "pattern": {
-                    "allOf": [{ "$ref": "./translatable-string.json" }]
+                    "allOf": [{ "$ref": "./property/translatable-string.json" }]
                 },
                 "prefix": {
-                    "allOf": [{ "$ref": "./translatable-string.json" }]
+                    "allOf": [{ "$ref": "./property/translatable-string.json" }]
                 },
                 "suffix": {
-                    "allOf": [{ "$ref": "./translatable-string.json" }]
+                    "allOf": [{ "$ref": "./property/translatable-string.json" }]
                 },
                 "editable": {
                     "type": "boolean"
