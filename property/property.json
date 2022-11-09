@@ -1,0 +1,135 @@
+{
+    "$id": "charcoal-model-property",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "description": "Charcoal Model Property",
+    "type": "object",
+    "required": [],
+    "properties": {
+        "input_type": {
+            "type": "string"
+        },
+        "label": {
+            "allOf": [{ "$ref": "../translatable-string.json" }],
+            "description": "Label"
+        },
+        "l10n": {
+            "type": "boolean"
+        },
+        "multiple": {
+            "type": "boolean"
+        },
+        "notes": {
+            "allOf": [{ "$ref": "../translatable-string.json" }]
+        },
+        "required": {
+            "type": "boolean"
+        },
+        "show_notes": {
+            "oneOf": [
+                {
+                    "type": "boolean"
+                },
+                {
+                    "type": "string",
+                    "enum": ["above", "under"]
+                }
+            ]
+        },
+        "storable": {
+            "type": "boolean"
+        },
+        "type": {
+            "type": "string",
+            "examples": [
+                "acl-role",
+                "boolean",
+                "date-time",
+                "embed",
+                "file",
+                "html",
+                "image",
+                "model-structure",
+                "number",
+                "object",
+                "string",
+                "text",
+                "url"
+            ]
+        }
+    },
+    "anyOf": [
+        {
+            "if": {
+                "properties": {
+                    "type": {
+                        "enum": [
+                            "object"
+                        ]
+                    }
+                },
+                "required": [
+                    "type"
+                ]
+            },
+            "then": {
+                "$ref": "./object.json"
+            },
+            "else": false
+        },
+        {
+            "if": {
+                "properties": {
+                    "type": {
+                        "enum": [
+                            "image"
+                        ]
+                    }
+                },
+                "required": [
+                    "type"
+                ]
+            },
+            "then": {
+                "$ref": "./image/image.json"
+            },
+            "else": false
+        },
+        {
+            "if": {
+                "properties": {
+                    "type": {
+                        "enum": [
+                            "model-structure"
+                        ]
+                    }
+                },
+                "required": [
+                    "type"
+                ]
+            },
+            "then": {
+                "$ref": "./model-structure.json"
+            },
+            "else": false
+        },
+        {
+            "if": {
+                "properties": {
+                    "type": {
+                        "enum": [
+                            "id"
+                        ]
+                    }
+                },
+                "required": [
+                    "type"
+                ]
+            },
+            "then": {
+                "$ref": "./id.json"
+            },
+            "else": false
+        },
+        true
+    ]
+}

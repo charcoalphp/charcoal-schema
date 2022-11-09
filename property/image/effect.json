@@ -1,0 +1,202 @@
+{
+    "$id": "charcoal-property-image-effect",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+        "type": {
+            "type": "string",
+            "enum": [
+                "resize",
+                "crop",
+                "blur",
+                "dither",
+                "mirror",
+                "sharpen",
+                "save"
+            ]
+        },
+        "width": {
+            "type": "string"
+        },
+        "height": {
+            "type": "string"
+        }
+    },
+    "anyOf": [
+        {
+            "if": {
+                "properties": {
+                    "type": {
+                        "enum": [
+                            "resize"
+                        ]
+                    }
+                },
+                "required": [
+                    "type"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "minWidth": {
+                        "type": "string"
+                    },
+                    "minHeight": {
+                        "type": "string"
+                    },
+                    "maxWidth": {
+                        "type": "string"
+                    },
+                    "maxHeight": {
+                        "type": "string"
+                    },
+                    "mode": {
+                        "type": "string",
+                        "enum": [
+                            "auto",
+                            "exact",
+                            "width",
+                            "height",
+                            "best_fit",
+                            "constraints",
+                            "crop",
+                            "fill",
+                            "none"
+                        ]
+                    }
+                }
+            },
+            "else": false
+        },
+        {
+            "if": {
+                "properties": {
+                    "type": {
+                        "enum": [
+                            "blur"
+                        ]
+                    }
+                },
+                "required": [
+                    "type"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "mode": {
+                        "type": "string",
+                        "enum": [
+                            "standard",
+                            "adaptive",
+                            "gaussian",
+                            "motion",
+                            "radial",
+                            "soft"
+                        ]
+                    }
+                }
+            },
+            "else": false
+        },
+        {
+            "if": {
+                "properties": {
+                    "type": {
+                        "enum": [
+                            "dither"
+                        ]
+                    }
+                },
+                "required": [
+                    "type"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "mode": {
+                        "type": "string",
+                        "enum": [
+                            "threshold",
+                            "checks",
+                            "o2x2",
+                            "o3x3",
+                            "o4x4",
+                            "o8x8",
+                            "h4x4a",
+                            "h6x6a",
+                            "h8x8a",
+                            "h4x4o",
+                            "h6x6o",
+                            "h8x8o",
+                            "h16x16o",
+                            "c5x5b",
+                            "c5x5w",
+                            "c6x6b",
+                            "c6x6w",
+                            "c7x7b",
+                            "c7x7w"
+                        ]
+                    }
+                }
+            },
+            "else": false
+        },
+        {
+            "if": {
+                "properties": {
+                    "type": {
+                        "enum": [
+                            "sharpen"
+                        ]
+                    }
+                },
+                "required": [
+                    "type"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "mode": {
+                        "type": "string",
+                        "enum": [
+                            "standard",
+                            "adaptive",
+                            "unsharp"
+                        ]
+                    }
+                }
+            },
+            "else": false
+        },
+        {
+            "if": {
+                "properties": {
+                    "type": {
+                        "enum": [
+                            "save"
+                        ]
+                    }
+                },
+                "required": [
+                    "type"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "rename": {
+                        "type": "string"
+                    },
+                    "reset": {
+                        "type": "boolean"
+                    },
+                    "copy": {
+                        "type": "string",
+                        "default": "{{filename}}-1440x800.{{extension}}"
+                    }
+                }
+            },
+            "else": false
+        },
+        true
+    ]
+}

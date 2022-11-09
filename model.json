@@ -1,0 +1,98 @@
+{
+    "$id": "charcoal-model",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "description": "Charcoal Model",
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {
+        "default_data": {
+            "type": "object"
+        },
+        "labels": {
+            "type": "object",
+            "description": "Model Labels",
+            "properties": {
+                "name": {
+                    "allOf": [{ "$ref": "./translatable-string.json" }]
+                },
+                "singular_name": {
+                    "allOf": [{ "$ref": "./translatable-string.json" }]
+                },
+                "create_item": {
+                    "allOf": [{ "$ref": "./translatable-string.json" }]
+                },
+                "new_item": {
+                    "allOf": [{ "$ref": "./translatable-string.json" }]
+                },
+                "view_item": {
+                    "allOf": [{ "$ref": "./translatable-string.json" }]
+                },
+                "edit_item": {
+                    "allOf": [{ "$ref": "./translatable-string.json" }]
+                },
+                "all_items": {
+                    "allOf": [{ "$ref": "./translatable-string.json" }]
+                },
+                "menu_items": {
+                    "allOf": [{ "$ref": "./translatable-string.json" }]
+                }
+            }
+        },
+        "properties": {
+            "type": "object",
+            "description": "Model Properties",
+            "patternProperties": {
+                "id": {
+                    "$ref": "./property/id.json"
+                },
+                ".*": {
+                    "$ref": "./property/property.json"
+                }
+            }
+        },
+        "admin": {
+            "type": "object"
+        },
+        "routable": {
+            "type":"object",
+            "additionalProperties": false,
+            "properties": {
+                "pattern": {
+                    "allOf": [{ "$ref": "./translatable-string.json" }]
+                },
+                "prefix": {
+                    "allOf": [{ "$ref": "./translatable-string.json" }]
+                },
+                "suffix": {
+                    "allOf": [{ "$ref": "./translatable-string.json" }]
+                },
+                "editable": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "sources": {
+            "type": "object",
+            "default": {
+                "default": {
+                    "table": ""
+                }
+            },
+            "patternProperties": {
+                ".*": {
+                    "type": "object",
+                    "properties": {
+                        "table": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
+        "default_source": {
+            "type": "string",
+            "default": "default"
+        }
+    }
+}

@@ -1,0 +1,41 @@
+{
+    "$id": "charcoal-property-image",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+        "public_access": {
+            "type": "boolean"
+        },
+        "upload_path": {
+            "type": "string"
+        },
+        "apply_effects": {
+            "type": "string",
+            "enum": ["save", "upload", "never"]
+        },
+        "sizes": {
+            "type": "object",
+            "default": {
+                "default": {
+                    "pattern": "{{filename}}-1440x800.{{extension}}"
+                }
+            },
+            "patternProperties": {
+                ".*": {
+                    "type": "object",
+                    "properties": {
+                        "pattern": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
+        "effects": {
+            "type": "array",
+            "items": {
+                "$ref": "./effect.json"
+            }
+        }
+    }
+}

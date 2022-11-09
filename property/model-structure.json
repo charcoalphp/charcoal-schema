@@ -1,0 +1,10 @@
+{
+    "$id": "charcoal-property-model-structure",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+        "structure_metadata": {
+            "$ref": "../../model.json"
+        }
+    }
+}
