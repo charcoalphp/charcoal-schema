@@ -39,6 +39,34 @@
                 }
             }
         },
+        "attachments": {
+            "type": "object",
+            "properties": {
+                "default_widget": {
+                    "type": "string"
+                },
+                "attachable_objects": {
+                    "oneOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "object",
+                            "patternProperties": {
+                                ".*": {
+                                    "type": "object",
+                                    "properties": {
+                                        "label": {
+                                            "$ref": "./property/translatable-string.json"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        },
         "properties": {
             "type": "object",
             "description": "Model Properties",

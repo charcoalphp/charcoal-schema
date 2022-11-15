@@ -2,6 +2,7 @@
     "$id": "charcoal-property-id",
     "$schema": "http://json-schema.org/draft-07/schema#",
     "type": "object",
+    "description": "ID Property",
     "allOf": [{ "$ref": "./property.json" }],
     "properties": {
         "mode": {
