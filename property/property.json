@@ -90,7 +90,10 @@
                 ]
             },
             "then": {
-                "$ref": "./image/image.json"
+                "anyOf": [
+                    {"$ref": "./image/image.json"},
+                    true
+                ]
             },
             "else": false
         },
@@ -127,6 +130,51 @@
             },
             "then": {
                 "$ref": "./id.json"
+            },
+            "else": false
+        },
+        {
+            "if": {
+                "properties": {
+                    "input_type": {
+                        "enum": [
+                            "charcoal/admin/property/input/nested-widget",
+                            "charcoal/admin/property/input/structure-widget"
+                        ]
+                    }
+                },
+                "required": [
+                    "input_type"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "widget_data": {
+                        "type": "object",
+                        "properties": {
+                            "type": {
+                                "type": "string"
+                            },
+                            "group": {
+                                "type": "string"
+                            },
+                            "preset": {
+                                "type": "string"
+                            },
+                            "display": {
+                                "type": "string",
+                                "enum": [
+                                    "seamless",
+                                    "card",
+                                    "group"
+                                ]
+                            },
+                            "sortable": {
+                                "type": "boolean"
+                            }
+                        }
+                    }
+                }
             },
             "else": false
         },

@@ -16,10 +16,10 @@
             ]
         },
         "width": {
-            "type": "string"
+            "type": ["string", "integer"]
         },
         "height": {
-            "type": "string"
+            "type": ["string", "integer"]
         }
     },
     "anyOf": [

@@ -2,6 +2,7 @@
     "$id": "charcoal-property-image",
     "$schema": "http://json-schema.org/draft-07/schema#",
     "type": "object",
+    "description": "Image Property",
     "properties": {
         "public_access": {
             "type": "boolean"
