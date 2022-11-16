@@ -1,0 +1,28 @@
+{
+    "$id": "charcoal-route-template",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+	"type": "object",
+	"properties": {
+		"ident": {
+			"type": "string"
+		},
+		"route": {
+			"type": "string"
+		},
+		"template": {
+			"type": "string"
+		},
+		"controller": {
+			"type": "string"
+		},
+		"route_controller": {
+			"type": "string"
+		},
+		"template_data": {
+			"type": "object"
+		},
+		"redirect": {
+			"type": "string"
+		}
+	}
+}

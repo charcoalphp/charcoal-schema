@@ -1,0 +1,208 @@
+{
+    "$id": "charcoal-config",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+	"type": "object",
+	"properties": {
+		"templates": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"active": {
+						"type": "boolean"
+					},
+					"value": {
+						"type": "string"
+					},
+					"label": {
+						"type": "string"
+					},
+					"template": {
+						"type": "string"
+					},
+					"controller": {
+						"type": "string"
+					},
+					"x0notes": {
+						"type": "string"
+					}
+				}
+			}
+		},
+		"routes": {
+			"type": "object",
+			"properties": {
+				"templates": {
+					"oneOf": [
+						{
+							"type": "array",
+							"items": {
+								"$ref": "./config/route-template.json"
+							}
+						},
+						{
+							"type": "object",
+							"patternProperties": {
+								".*": {
+									"$ref": "./config/route-template.json"
+								}
+							}
+						}
+					]
+				},
+				"actions": {
+					"type": "object"
+				},
+				"scripts": {
+					"type": "object",
+					"patternProperties": {
+						".*": {
+							"type": "object",
+							"properties": {
+								"ident": {
+									"type": "string"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"routables": {
+			"type": "object"
+		},
+		"handlers": {
+			"type": "object",
+			"patternProperties": {
+				".*": {
+					"type": "object",
+					"properties": {
+						"template": {
+							"type": "string"
+						},
+						"controller": {
+							"type": "string"
+						}
+					}
+				}
+			}
+		},
+		"middlewares": {
+			"type": "object",
+			"patternProperties": {
+				".*": {
+					"type": "object",
+					"properties": {
+						"active": {
+							"type": "boolean"
+						},
+						"excluded_path": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						}
+					}
+				}
+			}
+		},
+		"attachments": {
+			"type": "object",
+			"properties": {
+				"attachables": {
+					"type": "object",
+					"patternProperties": {
+						".*": {
+							"type": "object",
+							"properties": {
+								"label": {
+									"type": "string"
+								},
+								"fa_icon": {
+									"type": "string"
+								}
+							}
+						}
+					}
+				},
+				"groups": {
+					"type": "object",
+					"patternProperties": {
+						".*": {
+							"oneOf": [
+								{
+									"type": "array",
+									"items": {
+										"type": "string"
+									}
+								},
+								{
+									"type": "object",
+									"patternProperties": {
+										".*": {
+											"type": "object"
+										}
+									}
+								}
+							]
+						}
+					}
+				},
+				"widgets": {
+					"type": "object",
+					"patternProperties": {
+						".*": {
+							"type": "object",
+							"properties": {
+								"title": {
+									"$ref": "./property/translatable-string.json"
+								},
+								"show_title": {
+									"type": "boolean"
+								},
+								"show_header": {
+									"type": "boolean"
+								},
+								"template": {
+									"type": "string"
+								},
+								"group": {
+									"type": "string"
+								},
+								"attachment_heading": {
+									"type": "string"
+								},
+								"attachable_objects": {
+									"oneOf": [
+										{"type": "string"},
+										{"type": "array"}
+									]
+								},
+								"attachment_options": {
+									"type": "object",
+									"properties": {
+										"show_preview": {
+											"type": "boolean"
+										},
+										"show_header": {
+											"type": "boolean"
+										},
+										"show_heading": {
+											"type": "boolean"
+										}
+									}
+								},
+								"show_attachment_heading": {
+									"type": "boolean"
+								},
+								"show_attachment_preview": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

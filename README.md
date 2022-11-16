@@ -27,6 +27,12 @@ Replace all instances of `{PATH_TO_SCHEMAS}` with your system user.
       "/metadata/**/template/**/*.json"
     ],
     "url": "file://{PATH_TO_SCHEMAS}/charcoal-schema/template.json"
+  },
+  {
+    "fileMatch": [
+      "/config/**/*.json"
+    ],
+    "url": "file://{PATH_TO_SCHEMAS}/charcoal-schema/config.json"
   }
 ]
 ```
