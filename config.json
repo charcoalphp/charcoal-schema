@@ -15,7 +15,7 @@
 						"type": "string"
 					},
 					"label": {
-						"type": "string"
+						"$ref": "./property/translatable-string.json"
 					},
 					"template": {
 						"type": "string"
@@ -116,7 +116,7 @@
 							"type": "object",
 							"properties": {
 								"label": {
-									"type": "string"
+									"$ref": "./property/translatable-string.json"
 								},
 								"fa_icon": {
 									"type": "string"
