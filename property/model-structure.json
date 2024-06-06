@@ -5,7 +5,7 @@
     "description": "Model-Structure Property",
     "properties": {
         "structure_metadata": {
-            "$ref": "../../model.json"
+            "$ref": "../model.json"
         },
         "structure_model_class": {
             "type": "string"

@@ -1,0 +1,23 @@
+{
+    "$id": "charcoal-common-links-target",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+	"type": "object",
+	"properties": {
+		"label": {
+			"$ref": "../../property/translatable-string.json"
+		},
+		"url": {
+			"anyOf": [
+				{
+					"type": "string"
+				},
+				{
+					"type": "null"
+				}
+			]
+		},
+		"target": {
+			"$ref": "./target.json"
+		}
+	}
+}

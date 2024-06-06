@@ -1,6 +1,8 @@
 {
     "$id": "charcoal-translatable-string",
     "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Translatable String",
+    "description": "A string that can be translated.",
     "oneOf": [
         {
             "type": "string",

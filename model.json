@@ -9,6 +9,9 @@
         "default_data": {
             "type": "object"
         },
+        "meta": {
+          "$ref": "./property/metatag-interface.json"
+        },
         "labels": {
             "type": "object",
             "description": "Model Labels",
@@ -90,10 +93,16 @@
                     "allOf": [{ "$ref": "./property/translatable-string.json" }]
                 },
                 "prefix": {
-                    "allOf": [{ "$ref": "./property/translatable-string.json" }]
+                    "anyOf": [
+                        { "$ref": "./property/translatable-string.json" },
+                        { "type": "boolean" }
+                    ]
                 },
                 "suffix": {
-                    "allOf": [{ "$ref": "./property/translatable-string.json" }]
+                    "anyOf": [
+                        { "$ref": "./property/translatable-string.json" },
+                        { "type": "boolean" }
+                    ]
                 },
                 "editable": {
                     "type": "boolean"

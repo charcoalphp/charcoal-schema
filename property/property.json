@@ -6,17 +6,74 @@
     "required": [],
     "properties": {
         "input_type": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+                "charcoal/admin/property/input/audio",
+                "charcoal/admin/property/input/audio-widget",
+                "charcoal/admin/property/input/checkbox",
+                "charcoal/admin/property/input/checkbox-color",
+                "charcoal/admin/property/input/checkbox-btn-group",
+                "charcoal/admin/property/input/color-picker",
+                "charcoal/admin/property/input/date-time-picker",
+                "charcoal/admin/property/input/email",
+                "charcoal/admin/property/input/file",
+                "charcoal/admin/property/input/hidden",
+                "charcoal/admin/property/input/image",
+                "charcoal/admin/property/input/json-editor",
+                "charcoal/admin/property/input/map-widget",
+                "charcoal/admin/property/input/nested-widget",
+                "charcoal/admin/property/input/number",
+                "charcoal/admin/property/input/password",
+                "charcoal/admin/property/input/permalink",
+                "charcoal/admin/property/input/phone",
+                "charcoal/admin/property/input/radio",
+                "charcoal/admin/property/input/radio-color",
+                "charcoal/admin/property/input/radio-btn-group",
+                "charcoal/admin/property/input/range",
+                "charcoal/admin/property/input/readonly",
+                "charcoal/admin/property/input/readonly-select",
+                "charcoal/admin/property/input/select",
+                "charcoal/admin/property/input/dual-select",
+                "charcoal/admin/property/input/selectize",
+                "charcoal/admin/property/input/selectize/list",
+                "charcoal/admin/property/input/structure-widget",
+                "charcoal/admin/property/input/switch",
+                "charcoal/admin/property/input/text",
+                "charcoal/admin/property/input/textarea",
+                "charcoal/admin/property/input/tinymce",
+                "charcoal/admin/property/input/tinymce/content",
+                "charcoal/admin/property/input/tinymce/minimal",
+                "charcoal/admin/property/input/url"
+            ]
+        },
+        "output_type": {
+            "type": "string",
+            "enum": [
+                "input",
+                "display"
+            ]
         },
         "label": {
             "allOf": [{ "$ref": "./translatable-string.json" }],
-            "description": "Label"
+            "title": "Property Label",
+            "description": "Property Label"
         },
         "l10n": {
+            "title": "l10n",
+            "description": "Determines if the property should be translatable.",
             "type": "boolean"
         },
         "multiple": {
-            "type": "boolean"
+            "oneOf": [
+                {"type": "boolean"},
+                {
+                    "type": "object",
+                    "properties": {
+                        "min": { "type": "integer" },
+                        "max": { "type": "integer" }
+                    }
+                }
+            ]
         },
         "notes": {
             "allOf": [{ "$ref": "./translatable-string.json" }]
@@ -72,7 +129,9 @@
                 ]
             },
             "then": {
-                "$ref": "./object.json"
+                "anyOf": [
+                    {"$ref": "./object.json"}
+                ]
             },
             "else": false
         },
@@ -90,10 +149,7 @@
                 ]
             },
             "then": {
-                "anyOf": [
-                    {"$ref": "./image/image.json"},
-                    true
-                ]
+                "$ref": "./image/image.json"
             },
             "else": false
         },
@@ -139,7 +195,9 @@
                     "input_type": {
                         "enum": [
                             "charcoal/admin/property/input/nested-widget",
-                            "charcoal/admin/property/input/structure-widget"
+                            "charcoal/admin/property/input/app/nested-widget",
+                            "charcoal/admin/property/input/structure-widget",
+                            "charcoal/admin/property/input/app/structure-widget"
                         ]
                     }
                 },
@@ -148,6 +206,7 @@
                 ]
             },
             "then": {
+                "description": "Structure Widget",
                 "properties": {
                     "widget_data": {
                         "type": "object",
@@ -173,6 +232,49 @@
                                 "type": "boolean"
                             }
                         }
+                    },
+                    "structure_metadata": {
+                        "$ref": "../model.json"
+                    }
+                }
+            },
+            "else": false
+        },
+        {
+            "if": {
+                "properties": {
+                    "input_type": {
+                        "enum": [
+                            "charcoal/admin/property/input/readonly-select",
+                            "charcoal/admin/property/input/select",
+                            "charcoal/admin/property/input/dual-select",
+                            "charcoal/admin/property/input/selectize",
+                            "charcoal/admin/property/input/selectize/list"
+                        ]
+                    }
+                },
+                "required": [
+                    "input_type"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "choices": {
+                        "type": "object",
+                        "patternProperties": {
+                            ".*": {
+                                "properties": {
+                                    "label": {
+                                        "allOf": [{ "$ref": "./translatable-string.json" }],
+                                        "title": "Choice Label",
+                                        "description": "Choice Label"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "structure_metadata": {
+                        "$ref": "./"
                     }
                 }
             },

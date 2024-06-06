@@ -11,6 +11,7 @@
 		},
 		"form_groups": {
 			"type": "object",
+			"title": "Form Groups",
 			"patternProperties": {
 				".*": {
 					"type": "object",
@@ -23,13 +24,60 @@
 						},
 						"layout": {
 							"$ref": "./layout.json"
+						},
+						"title": {
+							"$ref": "../property/translatable-string.json"
+						},
+						"icon": {
+							"type": "string"
+						},
+						"active": {
+							"type": "boolean"
+						},
+						"show_title": {
+							"type": "boolean"
+						},
+                		"show_header": {
+							"type": "boolean"
 						}
 					}
 				}
 			}
 		},
 		"form_sidebars": {
-			"type": "object"
+			"type": "object",
+			"title": "Form Groups",
+			"patternProperties": {
+				".*": {
+					"type": "object",
+					"title": "Form Group",
+					"properties": {
+						"properties": {
+							"oneOf": [
+								{"type": "array"},
+								{"type": "object"}
+							]
+						},
+						"properties_options": {
+							"type": "object",
+							"patternProperties": {
+								".*": {
+									"$ref": "../property/property.json"
+								}
+							}
+						},
+						"actions": {
+							"type": "object",
+							"title": "Actions",
+							"patternProperties": {
+								".*": {
+									"$ref": "./action.json"
+								}
+							}
+						}
+					}
+				}
+			}
 		},
 		"dashboards": {
 			"type": "object",

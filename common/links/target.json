@@ -1,0 +1,30 @@
+{
+    "$id": "charcoal-common-links-target",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+	"type": "string",
+	"title": "Link Target",
+	"anyOf": [
+		{
+			"const": "_blank",
+			"description": "It opens the link in a new window."
+		},
+		{
+			"const": "_self",
+			"description": "It is the default value. It opens the linked document in the same frame."
+		},
+		{
+			"const": "_parent",
+			"description": "It opens the linked document in the parent frameset."
+		},
+		{
+			"const": "_top",
+			"description": "It opens the linked document in the full body of the window."
+		}
+	],
+	"enum": [
+		"_blank",
+		"_self",
+		"_parent",
+		"_top"
+	]
+}

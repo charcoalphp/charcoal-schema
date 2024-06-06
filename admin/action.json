@@ -1,0 +1,30 @@
+{
+    "$id": "charcoal-admin-action",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+	"type": "object",
+	"title": "Action",
+	"allOf": [
+		{
+			"$ref": "../common/links/link.json"
+		},
+		{
+			"properties": {
+				"condition": {
+					"type": "string"
+				},
+				"priority": {
+					"type": "integer"
+				},
+				"action_type": {
+					"type": "string",
+					"enum": [
+						"primary",
+						"warning",
+						"danger",
+						"dark"
+					]
+				}
+			}
+		}
+	]
+}

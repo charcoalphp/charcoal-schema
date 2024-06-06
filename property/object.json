@@ -13,16 +13,17 @@
         "orders": {
             "type": "array",
             "items": {
-                "type": "object",
-                "properties": {
-                    "property": {
-                        "type": "string"
-                    },
-                    "mode": {
-                        "type": "string",
-                        "default": "asc"
-                    }
-                }
+                "anyOf": [
+                    {"$ref": "../common/order.json"}
+                ]
+            }
+        },
+        "filters": {
+            "type": "array",
+            "items": {
+                "anyOf": [
+                    {"$ref": "../common/filter.json"}
+                ]
             }
         }
     }

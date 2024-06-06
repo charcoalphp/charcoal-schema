@@ -33,15 +33,26 @@ Replace all instances of `{PATH_TO_SCHEMAS}` with your system user.
       "/config/**/*.json"
     ],
     "url": "file://{PATH_TO_SCHEMAS}/charcoal-schema/config.json"
+  },
+  {
+    "fileMatch": [
+      "/config/admin/**/*.json"
+    ],
+    "url": "file://{PATH_TO_SCHEMAS}/charcoal-schema/config/admin.json"
   }
 ]
 ```
 
 ### PHPStorm
+#### JSON Schema Config file
+Copy the `jsonSchemas.xml` to your project's `.idea` folder.
+You may need to adjust the relative paths within the file.
+
+#### Manual Configuration (optional)
 
 1. Open Settings
 
-2. Go to Languages & Frameworks :arrow_right: Schemas and DTDs :arrow_right: JSON Schema Mappings
+2. Go to Languages & Frameworks ➡️ Schemas and DTDs ➡️ JSON Schema Mappings
 
 3. Add new schema
 
@@ -50,7 +61,15 @@ Replace all instances of `{PATH_TO_SCHEMAS}` with your system user.
 5. Set Schema version to 7
 
 6. Add mappings for:
-   `metadata/**/models/**/*.json`
-   `metadata/**/model/**/*.json`
-   `metadata/**/objects/**/*.json`
-   `metadata/**/object/**/*.json`
+   1. Models (`model.json`)
+      - `metadata/**/models/**/*.json`
+      - `metadata/**/model/**/*.json`
+      - `metadata/**/objects/**/*.json`
+      - `metadata/**/object/**/*.json`
+   2. Templates (`template.json`)
+      - `/metadata/**/templates/**/*.json`
+      - `/metadata/**/template/**/*.json`
+   3. Config (`config.json`)
+      - `/config/**/*.json`
+   4. Admin Config (`config/admin.json`)
+      - `/config/admin/**/*.json`
