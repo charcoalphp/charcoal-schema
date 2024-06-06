@@ -2,6 +2,7 @@
     "$id": "charcoal-property-image-effect",
     "$schema": "http://json-schema.org/draft-07/schema#",
     "type": "object",
+    "description": "Image Effect",
     "properties": {
         "type": {
             "type": "string",
@@ -20,6 +21,21 @@
         },
         "height": {
             "type": ["string", "integer"]
+        },
+        "gravity": {
+            "type": "string",
+            "description": "The crop gravity",
+            "enum": [
+                "center",
+                "n",
+                "ne",
+                "e",
+                "se",
+                "s",
+                "sw",
+                "w",
+                "nw"
+            ]
         }
     },
     "anyOf": [

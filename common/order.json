@@ -1,0 +1,51 @@
+{
+    "$id": "charcoal-common-order",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+	"type": "object",
+	"properties": {
+		"property": {
+			"type": "string"
+		},
+		"table": {
+			"type": "string"
+		},
+		"direction": {
+			"type": "string",
+			"enum": [
+				"asc",
+				"desc",
+				"ASC",
+				"DESC"
+			]
+		},
+		"mode": {
+			"type": "string",
+			"enum": [
+				"asc",
+				"desc",
+				"rand",
+				"values",
+				"custom",
+				"ASC",
+				"DESC",
+				"RAND",
+				"VALUES",
+				"CUSTOM"
+			]
+		},
+		"values": {
+			"type": "string",
+			"description": "The values to sort against when 'mode' is 'values'."
+		},
+		"condition": {
+			"type": "string"
+		},
+		"name": {
+			"type": "string"
+		},
+		"active": {
+			"type": "boolean",
+			"default": true
+		}
+	}
+}

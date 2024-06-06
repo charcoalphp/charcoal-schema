@@ -1,0 +1,80 @@
+{
+    "$id": "charcoal-common-filter",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+	"type": "object",
+	"properties": {
+		"name": {
+			"type": "string"
+		},
+		"property": {
+			"type": "string"
+		},
+		"value": {
+			"type": "string"
+		},
+		"operator": {
+			"enum": [
+				"!", "NOT",
+				"=", "IS", "!=", "IS NOT",
+				"LIKE", "NOT LIKE",
+				"FIND_IN_SET",
+				">", ">=", "<", "<=",
+				"IS NULL", "IS NOT NULL",
+				"IS TRUE", "IS FALSE", "IS UNKNOWN",
+				"IS NOT TRUE", "IS NOT FALSE", "IS NOT UNKNOWN",
+				"%", "MOD",
+				"IN", "NOT IN",
+				"REGEXP", "NOT REGEXP"
+			],
+			"default": "="
+		},
+		"conjunction": {
+			"enum": [
+				"AND", "&&",
+				"OR", "||",
+				"XOR"
+			],
+			"default": "AND"
+		},
+		"func": {
+			"enum": [
+				"ABS",
+				"ACOS", "ASIN", "ATAN",
+				"COS", "COT", "SIN", "TAN",
+				"CEIL", "CEILING", "FLOOR", "ROUND", "COUNT",
+				"CHAR_LENGTH", "CHARACTER_LENGTH", "LENGTH", "OCTET_LENGTH",
+				"CRC32", "MD5", "SHA1",
+				"DATE",
+				"DAY", "DAYNAME", "DAYOFMONTH", "DAYOFWEEK", "DAYOFYEAR", "LAST_DAY",
+				"MONTH", "MONTHNAME",
+				"WEEK", "WEEKDAY", "WEEKOFYEAR", "YEARWEEK",
+				"YEAR",
+				"QUARTER",
+				"FROM_UNIXTIME",
+				"HOUR", "MICROSECOND", "MINUTE", "SECOND", "TIME",
+				"TIMESTAMP", "UNIX_TIMESTAMP",
+				"DEGREES", "RADIANS",
+				"EXP", "LOG", "LOG10", "LN",
+				"HEX",
+				"LCASE", "LOWER", "UCASE", "UPPER",
+				"LTRIM", "RTRIM", "TRIM",
+				"REVERSE",
+				"SIGN",
+				"SQRT"
+			]
+		},
+		"table": {
+			"type": "string"
+		},
+		"filters": {
+            "type": "array",
+            "items": {
+                "$ref": "filter.json"
+            }
+        },
+		"active": {
+			"type": "boolean",
+			"default": true
+		}
+	}
+}
