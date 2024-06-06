@@ -1,0 +1,254 @@
+{
+    "$id": "charcoal-config-admin",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+	"type": "object",
+	"properties": {
+		"title": {
+			"$ref": "../property/translatable-string.json"
+		},
+		"login": {
+			"type": "object",
+			"properties": {
+				"token_expiry": {
+					"type": "string"
+				},
+				"visit_site": {
+					"type": "string"
+				},
+				"background_image": {
+					"type": "string"
+				},
+				"logo": {
+					"type": "string"
+				}
+			}
+		},
+		"assets": {
+			"type": "object",
+			"properties": {
+				"collections": {
+					"type": "object",
+					"patternProperties": {
+						".*": {
+							"type": "object",
+							"properties": {
+								"files": {
+									"type": "array",
+									"items": {
+										"type": "string"
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"system_menu": {
+			"type": "object",
+			"properties": {
+				"items": {
+					"type": "object",
+					"patternProperties": {
+						".*": {
+							"$ref": "./menu-item.json"
+						}
+					}
+				}
+			}
+		},
+		"main_menu": {
+			"type": "object",
+			"properties": {
+				"items": {
+					"type": "object",
+					"patternProperties": {
+						".*": {
+							"$ref": "./menu-item.json"
+						}
+					}
+				}
+			}
+		},
+		"secondary_menu": {
+			"type": "object",
+			"patternProperties": {
+				".*": {
+					"type": "object",
+					"properties": {
+						"groups": {
+							"type": "object",
+							"patternProperties": {
+								".*": {
+									"type": "object",
+									"properties": {
+										"priority": {
+											"type": "integer"
+										},
+										"title": {
+											"$ref": "../property/translatable-string.json"
+										},
+										"links": {
+											"type": "object",
+											"properties": {
+												"name": {
+													"$ref": "../property/translatable-string.json"
+												},
+												"url": {
+													"type": "string"
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"routes": {
+			"type": "object",
+			"properties": {
+				"templates": {
+					"type": "object",
+					"patternProperties": {
+						".*": {
+							"$ref": "./route-template.json"
+						}
+					}
+				},
+				"actions": {
+					"type": "object",
+					"patternProperties": {
+						".*": {
+							"type": "object",
+							"properties": {
+								"ident": {
+									"type": "string"
+								},
+								"methods": {
+									"type": "array",
+									"uniqueItems": true,
+									"items": {
+										"type": "string",
+										"enum": [
+											"CONNECT",
+											"DELETE",
+											"GET",
+											"HEAD",
+											"OPTIONS",
+											"PATCH",
+											"POST",
+											"PUT",
+											"TRACE"
+										]
+									}
+								}
+							}
+						}
+					}
+				},
+				"scripts": {
+					"type": "object"
+				}
+			}
+		},
+		"acl": {
+			"type": "object",
+			"properties": {
+				"permissions": {
+					"type": "object",
+					"patternProperties": {
+						".*": {
+							"type": "object",
+							"properties": {
+								"label": {
+									"$ref": "../property/translatable-string.json"
+								},
+								"allowed": {
+									"type": "array",
+									"uniqueItems": true,
+									"items": {
+										"type": "string"
+									}
+								},
+								"denied": {
+									"type": "array",
+									"uniqueItems": true,
+									"items": {
+										"type": "string"
+									}
+								},
+								"superuser": {
+									"type": "boolean"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"elfinder": {
+			"type": "object",
+			"properties": {
+				"disable_theme": {
+					"type": "boolean"
+				},
+				"client": {
+					"type": "object"
+				},
+				"connector": {
+					"type": "object",
+					"properties": {
+						"roots": {
+							"type": "object",
+							"properties": {
+								"public": {
+									"type": "object",
+									"properties": {
+										"attributes": {
+											"type": "array",
+											"items": {
+												"type": "object"
+											}
+										},
+										"uploadAllow": {
+											"type": "array",
+											"items": {
+												"type": "string"
+											}
+										}
+									}
+								},
+								"private": {
+									"type": "object",
+									"properties": {
+										"attributes": {
+											"type": "array",
+											"items": {
+												"type": "object"
+											}
+										},
+										"uploadAllow": {
+											"type": "array",
+											"items": {
+												"type": "string"
+											}
+										}
+									}
+								}
+							}
+						},
+						"bind": {
+							"type": "object"
+						},
+						"plugin": {
+							"type": "object"
+						}
+					}
+				}
+			}
+		}
+	}
+}

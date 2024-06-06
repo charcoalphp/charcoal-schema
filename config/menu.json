@@ -1,0 +1,10 @@
+{
+    "$id": "charcoal-config-menu",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+	"type": "object",
+	"properties": {
+		"label": {
+			"$ref": "../property/translatable-string.json"
+		}
+	}
+}

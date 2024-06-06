@@ -1,0 +1,77 @@
+{
+    "$id": "charcoal-config-logger",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+	"type": "object",
+	"properties": {
+		"active": {
+			"type": "boolean",
+			"default": true
+		},
+		"channel": {
+			"type": "string",
+			"default": "charcoal"
+		},
+		"level": {
+			"type": "string",
+			"default": "debug",
+			"enum": [
+				"debug",
+				"info",
+				"notice",
+				"warning",
+				"error",
+				"critical",
+				"alert",
+				"emergency"
+			]
+		},
+		"handlers": {
+			"type": "object",
+			"patternProperties": {
+				".*": {
+					"type": "object",
+					"required": [
+						"type"
+					],
+					"properties": {
+						"type": {
+							"type": "string",
+							"enum": [
+								"stream",
+								"browser-console"
+							]
+						},
+						"level": {
+							"oneOf": [
+								{
+									"type": "string",
+									"enum": [
+										"debug",
+										"info",
+										"notice",
+										"warning",
+										"error",
+										"critical",
+										"alert",
+										"emergency"
+									]
+								},
+								{
+									"type": "null"
+								}
+							]
+						},
+						"bubble": {
+							"type": "boolean",
+							"default": true
+						},
+						"active": {
+							"type": "boolean",
+							"default": true
+						}
+					}
+				}
+			}
+		}
+	}
+}
