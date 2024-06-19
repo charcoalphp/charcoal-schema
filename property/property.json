@@ -209,7 +209,7 @@
                 "description": "Structure Widget",
                 "allOf": [
                     {
-                        "$ref": "./widget.json"
+                        "$ref": "../admin/widget.json"
                     },
                     {
                         "properties": {

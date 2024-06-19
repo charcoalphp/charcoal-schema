@@ -4,17 +4,29 @@
 	"type": "object",
 	"default": {
 		"structure": [
-			{"columns": []}
+			{ "columns": [ 1 ] }
 		]
 	},
+	"required": [
+		"structure"
+	],
 	"properties": {
 		"structure": {
 			"type": "array",
+			"description": "An array of layout rows",
 			"items": {
 				"type": "object",
+				"required": [
+					"columns"
+				],
 				"properties": {
 					"columns": {
-						"type": "array"
+						"type": "array",
+						"description": "A layout row containing columns. each column is an int defining how many columns it takes up",
+						"minItems": 1,
+						"items": {
+							"type": "integer"
+						}
 					}
 				}
 			}

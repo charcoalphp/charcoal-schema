@@ -11,6 +11,7 @@
 				},
 				"widget_data": {
 					"type": "object",
+					"description": "Widget Data",
 					"properties": {
 						"type": {
 							"type": "string"
