@@ -72,6 +72,21 @@
 					}
 				}
 			}
+		},
+		"processors": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"type": {
+						"type": "string",
+						"enum": [
+							"memory-usage",
+							"uid"
+						]
+					}
+				}
+			}
 		}
 	}
 }
