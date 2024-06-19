@@ -13,6 +13,9 @@
                     "$ref": "./property/property.json"
                 }
             }
-		}
+		},
+        "admin": {
+            "$ref": "./admin/admin.json"
+        }
 	}
 }

@@ -34,6 +34,11 @@
 				}
 			}
 		},
+		"form_group": {
+			"type": "object",
+			"title": "Form Group",
+			"$ref": "./forms/group.json"
+		},
 		"form_groups": {
 			"type": "object",
 			"title": "Form Groups",
