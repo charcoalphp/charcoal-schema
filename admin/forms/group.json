@@ -1,0 +1,48 @@
+{
+    "$id": "charcoal-admin-form-group",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+	"type": "object",
+	"title": "Form Group",
+	"allOf": [
+		{
+			"$ref": "../widget.json"
+		},
+		{
+			"properties": {
+				"properties": {
+					"oneOf": [
+						{"type": "array"},
+						{"type": "object"}
+					]
+				},
+				"layout": {
+					"$ref": "../layout.json"
+				},
+				"title": {
+					"$ref": "../../property/translatable-string.json"
+				},
+				"icon": {
+					"type": "string"
+				},
+				"active": {
+					"type": "boolean"
+				},
+				"show_title": {
+					"type": "boolean"
+				},
+				"show_header": {
+					"type": "boolean"
+				},
+				"template": {
+					"type": "string"
+				},
+				"type": {
+					"type": "string"
+				},
+				"priority": {
+					"type": "integer"
+				}
+			}
+		}
+	]
+}

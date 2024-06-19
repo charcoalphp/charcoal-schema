@@ -10,6 +10,19 @@
             "type": "string",
             "default": "{{ name }}"
         },
+        "pagination": {
+            "type": "object",
+            "properties": {
+                "num_per_page": {
+                    "description": "Set the number of results per page",
+                    "type": "integer"
+                },
+                "page": {
+                    "description": "Set the page number",
+                    "type": "integer"
+                }
+            }
+        },
         "orders": {
             "type": "array",
             "items": {

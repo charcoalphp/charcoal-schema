@@ -7,40 +7,39 @@
 			"type": "object"
 		},
 		"forms": {
-			"type": "object"
+			"type": "object",
+			"patternProperties": {
+				".*": {
+					"type": "object",
+					"properties": {
+						"groups": {
+							"type": "object",
+							"title": "Form Groups",
+							"patternProperties": {
+								".*": {
+									"$ref": "./forms/group.json"
+								}
+							}
+						},
+						"sidebars": {
+							"type": "object",
+							"title": "Form Sidebars",
+							"patternProperties": {
+								".*": {
+									"$ref": "./forms/sidebar.json"
+								}
+							}
+						}
+					}
+				}
+			}
 		},
 		"form_groups": {
 			"type": "object",
 			"title": "Form Groups",
 			"patternProperties": {
 				".*": {
-					"type": "object",
-					"properties": {
-						"properties": {
-							"oneOf": [
-								{"type": "array"},
-								{"type": "object"}
-							]
-						},
-						"layout": {
-							"$ref": "./layout.json"
-						},
-						"title": {
-							"$ref": "../property/translatable-string.json"
-						},
-						"icon": {
-							"type": "string"
-						},
-						"active": {
-							"type": "boolean"
-						},
-						"show_title": {
-							"type": "boolean"
-						},
-                		"show_header": {
-							"type": "boolean"
-						}
-					}
+					"$ref": "./forms/group.json"
 				}
 			}
 		},
@@ -49,33 +48,7 @@
 			"title": "Form Groups",
 			"patternProperties": {
 				".*": {
-					"type": "object",
-					"title": "Form Group",
-					"properties": {
-						"properties": {
-							"oneOf": [
-								{"type": "array"},
-								{"type": "object"}
-							]
-						},
-						"properties_options": {
-							"type": "object",
-							"patternProperties": {
-								".*": {
-									"$ref": "../property/property.json"
-								}
-							}
-						},
-						"actions": {
-							"type": "object",
-							"title": "Actions",
-							"patternProperties": {
-								".*": {
-									"$ref": "./action.json"
-								}
-							}
-						}
-					}
+					"$ref": "./forms/sidebar.json"
 				}
 			}
 		},

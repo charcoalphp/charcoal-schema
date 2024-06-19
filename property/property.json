@@ -207,36 +207,18 @@
             },
             "then": {
                 "description": "Structure Widget",
-                "properties": {
-                    "widget_data": {
-                        "type": "object",
+                "allOf": [
+                    {
+                        "$ref": "./widget.json"
+                    },
+                    {
                         "properties": {
-                            "type": {
-                                "type": "string"
-                            },
-                            "group": {
-                                "type": "string"
-                            },
-                            "preset": {
-                                "type": "string"
-                            },
-                            "display": {
-                                "type": "string",
-                                "enum": [
-                                    "seamless",
-                                    "card",
-                                    "group"
-                                ]
-                            },
-                            "sortable": {
-                                "type": "boolean"
+                            "structure_metadata": {
+                                "$ref": "../model.json"
                             }
                         }
-                    },
-                    "structure_metadata": {
-                        "$ref": "../model.json"
                     }
-                }
+                ]
             },
             "else": false
         },

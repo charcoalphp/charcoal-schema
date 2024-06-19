@@ -1,0 +1,31 @@
+{
+    "$id": "charcoal-admin-form-sidebar",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+	"type": "object",
+	"title": "Form Group",
+	"properties": {
+		"properties": {
+			"oneOf": [
+				{"type": "array"},
+				{"type": "object"}
+			]
+		},
+		"properties_options": {
+			"type": "object",
+			"patternProperties": {
+				".*": {
+					"$ref": "../../property/property.json"
+				}
+			}
+		},
+		"actions": {
+			"type": "object",
+			"title": "Actions",
+			"patternProperties": {
+				".*": {
+					"$ref": "../action.json"
+				}
+			}
+		}
+	}
+}
