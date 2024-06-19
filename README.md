@@ -17,7 +17,13 @@ Replace all instances of `{PATH_TO_SCHEMAS}` with your system user.
       "/metadata/**/models/**/*.json",
       "/metadata/**/model/**/*.json",
       "/metadata/**/objects/**/*.json",
-      "/metadata/**/object/**/*.json"
+      "/metadata/**/object/**/*.json",
+      "/metadata/**/attachments/**/*.json",
+      "/metadata/**/attachment/**/*.json",
+      "/metadata/**/mixins/**/*.json",
+      "/metadata/**/mixin/**/*.json",
+      "/metadata/**/contracts/**/*.json",
+      "/metadata/**/contract/**/*.json"
     ],
     "url": "file://{PATH_TO_SCHEMAS}/charcoal-schema/model.json"
   },
@@ -51,25 +57,26 @@ You may need to adjust the relative paths within the file.
 #### Manual Configuration (optional)
 
 1. Open Settings
-
 2. Go to Languages & Frameworks ➡️ Schemas and DTDs ➡️ JSON Schema Mappings
-
 3. Add new schema
-
 4. Point Schema file or URL to the model.json file found in this package
-
 5. Set Schema version to 7
-
 6. Add mappings for:
    1. Models (`model.json`)
       - `metadata/**/models/**/*.json`
       - `metadata/**/model/**/*.json`
       - `metadata/**/objects/**/*.json`
       - `metadata/**/object/**/*.json`
+      - `metadata/**/attachments/**/*.json`,
+      - `metadata/**/attachment/**/*.json`,
+      - `metadata/**/mixins/**/*.json`,
+      - `metadata/**/mixin/**/*.json`,
+      - `metadata/**/contracts/**/*.json`,
+      - `metadata/**/contract/**/*.json`
    2. Templates (`template.json`)
-      - `/metadata/**/templates/**/*.json`
-      - `/metadata/**/template/**/*.json`
+      - `metadata/**/templates/**/*.json`
+      - `metadata/**/template/**/*.json`
    3. Config (`config.json`)
-      - `/config/**/*.json`
+      - `config/**/*.json`
    4. Admin Config (`config/admin.json`)
-      - `/config/admin/**/*.json`
+      - `config/admin/**/*.json`
