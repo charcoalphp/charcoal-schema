@@ -158,6 +158,24 @@
                 "properties": {
                     "type": {
                         "enum": [
+                            "file"
+                        ]
+                    }
+                },
+                "required": [
+                    "type"
+                ]
+            },
+            "then": {
+                "$ref": "./file.json"
+            },
+            "else": false
+        },
+        {
+            "if": {
+                "properties": {
+                    "type": {
+                        "enum": [
                             "model-structure"
                         ]
                     }

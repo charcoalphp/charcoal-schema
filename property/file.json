@@ -1,0 +1,49 @@
+{
+    "$id": "charcoal-property-file",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "description": "File Property",
+    "properties": {
+        "public_access": {
+            "type": "boolean",
+            "description": "If the public access is true (default) then the file will be stored in a public filesystem. If not, then it will be stored in a private (non-web-accessible) filesystem."
+        },
+        "upload_path": {
+            "type": "string",
+            "description": "The default upload path, relative to `base_url`, where the uploaded files will be stored."
+        },
+        "filesystem": {
+            "type": "string",
+            "description": "The default file system where the uploaded files will be stored."
+        },
+        "overwrite": {
+            "type": "boolean",
+            "description": "If true, when a target file already exists on the filesystem it will be overwritten. If false, a new unique name will be generated (with a suffix)."
+        },
+        "accepted_mimetypes": {
+            "type": "array",
+            "description": "List of accepted mimetypes. Leave empty to accept all types (no mimetype constraint).",
+            "uniqueItems": true,
+            "items": {
+                "type": "string",
+                "examples": [
+                    "image/jpeg",
+                    "image/png",
+                    "image/svg+xml",
+                    "text/csv",
+                    "video/mp4",
+                    "application/pdf",
+                    "application/zip",
+                    "application/msword",
+                    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                    "application/vnd.ms-excel",
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                ]
+            }
+        },
+        "max_filesize": {
+            "type": ["number", "null"],
+            "description": "Maximum allowed file size, in bytes. If 0, null or empty, then there are no size constraint."
+        }
+    }
+}
