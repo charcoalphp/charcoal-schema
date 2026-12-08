@@ -16,7 +16,12 @@
 					"type": "string"
 				},
 				"background_image": {
-					"type": "string"
+					"type": ["string", "null"],
+					"description": "Background image of the login pages, relative to the base URL. Empty or `null`: no image."
+				},
+				"background_video": {
+					"type": ["string", "null"],
+					"description": "Background video of the login pages, relative to the base URL. Empty or `null`: no video."
 				},
 				"logo": {
 					"type": "string"
