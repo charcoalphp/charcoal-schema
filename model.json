@@ -4,69 +4,105 @@
     "description": "Charcoal Model",
     "type": "object",
     "required": [],
-    "additionalProperties": false,
+    "propertyNames": {
+        "pattern": "^[a-z0-9_]+$",
+        "description": "Top-level keys are snake_case."
+    },
     "properties": {
         "default_data": {
-            "type": "object"
+            "type": "object",
+            "description": "Default values of the model's properties, keyed by property ident."
         },
         "meta": {
-          "$ref": "./property/metatag-interface.json"
+            "$ref": "./property/metatag-interface.json"
         },
         "labels": {
             "type": "object",
             "description": "Model Labels",
             "properties": {
                 "name": {
-                    "allOf": [{ "$ref": "./property/translatable-string.json" }]
+                    "allOf": [
+                        {
+                            "$ref": "./property/translatable-string.json"
+                        }
+                    ]
                 },
                 "singular_name": {
-                    "allOf": [{ "$ref": "./property/translatable-string.json" }]
+                    "allOf": [
+                        {
+                            "$ref": "./property/translatable-string.json"
+                        }
+                    ]
                 },
                 "create_item": {
-                    "allOf": [{ "$ref": "./property/translatable-string.json" }]
+                    "allOf": [
+                        {
+                            "$ref": "./property/translatable-string.json"
+                        }
+                    ]
                 },
                 "new_item": {
-                    "allOf": [{ "$ref": "./property/translatable-string.json" }]
+                    "allOf": [
+                        {
+                            "$ref": "./property/translatable-string.json"
+                        }
+                    ]
                 },
                 "view_item": {
-                    "allOf": [{ "$ref": "./property/translatable-string.json" }]
+                    "allOf": [
+                        {
+                            "$ref": "./property/translatable-string.json"
+                        }
+                    ]
                 },
                 "edit_item": {
-                    "allOf": [{ "$ref": "./property/translatable-string.json" }]
+                    "allOf": [
+                        {
+                            "$ref": "./property/translatable-string.json"
+                        }
+                    ]
                 },
                 "all_items": {
-                    "allOf": [{ "$ref": "./property/translatable-string.json" }]
+                    "allOf": [
+                        {
+                            "$ref": "./property/translatable-string.json"
+                        }
+                    ]
                 },
                 "menu_items": {
-                    "allOf": [{ "$ref": "./property/translatable-string.json" }]
+                    "allOf": [
+                        {
+                            "$ref": "./property/translatable-string.json"
+                        }
+                    ]
                 }
             }
         },
         "attachments": {
             "type": "object",
+            "description": "Attachment container models (gallery, accordion…): attachments they can contain.",
             "properties": {
-                "default_widget": {
-                    "type": "string"
-                },
                 "attachable_objects": {
-                    "oneOf": [
-                        {
-                            "type": "string"
-                        },
-                        {
-                            "type": "object",
-                            "patternProperties": {
-                                ".*": {
-                                    "type": "object",
-                                    "properties": {
-                                        "label": {
-                                            "$ref": "./property/translatable-string.json"
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    ]
+                    "$ref": "./common/attachable-objects.json"
+                },
+                "default_attachable_objects": {
+                    "$ref": "./common/attachable-objects.json"
+                },
+                "preset": {
+                    "type": "string",
+                    "description": "Name of a preset widget from the app config `attachments.widgets`."
+                },
+                "group": {
+                    "type": "string",
+                    "description": "Join group of the children."
+                },
+                "default_group": {
+                    "type": "string",
+                    "default": "generic"
+                },
+                "default_widget": {
+                    "type": "string",
+                    "description": "Ident of a form group whose `group` is used."
                 }
             }
         },
@@ -83,26 +119,44 @@
             "$ref": "./admin/admin.json"
         },
         "routable": {
-            "type":"object",
+            "type": "object",
             "additionalProperties": false,
             "properties": {
                 "pattern": {
-                    "allOf": [{ "$ref": "./property/translatable-string.json" }]
+                    "allOf": [
+                        {
+                            "$ref": "./property/translatable-string.json"
+                        }
+                    ],
+                    "description": "Mustache pattern of the URL slug, e.g. `{{title}}`."
                 },
                 "prefix": {
                     "anyOf": [
-                        { "$ref": "./property/translatable-string.json" },
-                        { "type": "boolean" }
+                        {
+                            "$ref": "./property/translatable-string.json"
+                        },
+                        {
+                            "type": "boolean"
+                        }
                     ]
                 },
                 "suffix": {
                     "anyOf": [
-                        { "$ref": "./property/translatable-string.json" },
-                        { "type": "boolean" }
+                        {
+                            "$ref": "./property/translatable-string.json"
+                        },
+                        {
+                            "type": "boolean"
+                        }
                     ]
                 },
                 "editable": {
                     "type": "boolean"
+                },
+                "separator": {
+                    "type": "string",
+                    "default": "-",
+                    "description": "Word separator in slugs."
                 }
             }
         },
@@ -127,6 +181,14 @@
         "default_source": {
             "type": "string",
             "default": "default"
+        },
+        "slug_pattern": {
+            "allOf": [
+                {
+                    "$ref": "./property/translatable-string.json"
+                }
+            ],
+            "description": "Old form of `routable.pattern`, used when it is not set."
         }
     }
 }

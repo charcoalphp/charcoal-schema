@@ -1,0 +1,82 @@
+{
+    "$id": "charcoal-common-attachable-objects",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Attachable Objects",
+    "description": "Attachment types that can be added: an object keyed by type with options, a list of types, or the name of a preset group from the app config `attachments.groups`.",
+    "oneOf": [
+        {
+            "type": "string"
+        },
+        {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        {
+            "type": "object",
+            "additionalProperties": {
+                "type": "object",
+                "properties": {
+                    "label": {
+                        "allOf": [
+                            {
+                                "$ref": "../property/translatable-string.json"
+                            }
+                        ]
+                    },
+                    "active": {
+                        "type": "boolean",
+                        "description": "`false` disables a type of a preset."
+                    },
+                    "attachment_type": {
+                        "type": "string",
+                        "description": "Use this type instead."
+                    },
+                    "form_ident": {
+                        "type": "string"
+                    },
+                    "quick_form_ident": {
+                        "type": "string"
+                    },
+                    "skip_form": {
+                        "type": "boolean",
+                        "description": "Add without opening a form."
+                    },
+                    "fa_icon": {
+                        "type": "string",
+                        "description": "Font Awesome icon name, without `fa-`."
+                    },
+                    "show_icon": {
+                        "type": "boolean",
+                        "description": ""
+                    },
+                    "locked": {
+                        "type": [
+                            "boolean",
+                            "string"
+                        ]
+                    },
+                    "filters": {
+                        "type": [
+                            "array",
+                            "object"
+                        ]
+                    },
+                    "orders": {
+                        "type": [
+                            "array",
+                            "object"
+                        ]
+                    },
+                    "num_per_page": {
+                        "type": "integer"
+                    },
+                    "page": {
+                        "type": "integer"
+                    }
+                }
+            }
+        }
+    ]
+}

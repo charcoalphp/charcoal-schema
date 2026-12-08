@@ -1,6 +1,6 @@
 {
-    "$id": "charcoal-admin-form-group",
-    "$schema": "http://json-schema.org/draft-07/schema#",
+	"$id": "charcoal-admin-form-group",
+	"$schema": "http://json-schema.org/draft-07/schema#",
 	"type": "object",
 	"title": "Form Group",
 	"allOf": [
@@ -9,40 +9,267 @@
 		},
 		{
 			"properties": {
-				"properties": {
-					"oneOf": [
-						{"type": "array"},
-						{"type": "object"}
+				"type": {
+					"type": "string",
+					"description": "Form group type.",
+					"examples": [
+						"charcoal/admin/widget/form-group/generic",
+						"charcoal/admin/widget/form-group/structure",
+						"charcoal/admin/widget/form-group/template-options",
+						"charcoal/admin/widget/form-group/nested-widget",
+						"charcoal/admin/widget/form-group/object-revisions",
+						"charcoal/admin/widget/form-group/attachment",
+						"charcoal/admin/widget/form-group/group-attachment",
+						"charcoal/admin/widget/form-group/multi-group"
 					]
+				},
+				"template": {
+					"type": "string",
+					"description": "Mustache template. Usually the same as `type`."
+				},
+				"title": {
+					"allOf": [
+						{
+							"$ref": "../../property/translatable-string.json"
+						}
+					],
+					"description": "Title."
+				},
+				"show_title": {
+					"type": "boolean",
+					"description": "",
+					"default": true
+				},
+				"subtitle": {
+					"allOf": [
+						{
+							"$ref": "../../property/translatable-string.json"
+						}
+					],
+					"description": "Subtitle."
+				},
+				"show_subtitle": {
+					"type": "boolean",
+					"description": ""
+				},
+				"description": {
+					"allOf": [
+						{
+							"$ref": "../../property/translatable-string.json"
+						}
+					],
+					"description": "Description."
+				},
+				"show_description": {
+					"type": "boolean",
+					"description": ""
+				},
+				"notes": {
+					"allOf": [
+						{
+							"$ref": "../../property/translatable-string.json"
+						}
+					],
+					"description": "Notes."
+				},
+				"show_notes": {
+					"oneOf": [
+						{
+							"type": "boolean"
+						},
+						{
+							"const": "above"
+						}
+					],
+					"description": "`\"above\"` shows the notes above the fields."
+				},
+				"icon": {
+					"type": "string",
+					"description": "Font Awesome icon name, shown in the tab and header."
+				},
+				"show_icon": {
+					"type": "boolean",
+					"description": ""
+				},
+				"tab_title": {
+					"allOf": [
+						{
+							"$ref": "../../property/translatable-string.json"
+						}
+					],
+					"description": "Tab label, instead of the title."
+				},
+				"show_tab_title": {
+					"type": "boolean",
+					"description": ""
+				},
+				"show_header": {
+					"type": "boolean",
+					"description": ""
+				},
+				"show_footer": {
+					"type": "boolean",
+					"description": ""
+				},
+				"priority": {
+					"type": "integer",
+					"description": "Sort order."
+				},
+				"active": {
+					"type": "boolean",
+					"description": "`false` hides the group.",
+					"default": true
+				},
+				"is_hidden": {
+					"type": "boolean",
+					"description": "Render the group hidden."
+				},
+				"properties": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					},
+					"description": "Property idents shown in the group, in order."
+				},
+				"properties_options": {
+					"type": "object",
+					"description": "Options per property, merged over the property metadata for this group only. Keys must be the **camelCase** ident (`menuTitle`, not `menu_title`).",
+					"additionalProperties": {
+						"$ref": "../../property/property.json"
+					}
+				},
+				"hidden_properties": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					},
+					"description": "Properties added as hidden inputs."
 				},
 				"layout": {
 					"$ref": "../layout.json"
 				},
-				"title": {
-					"$ref": "../../property/translatable-string.json"
+				"permissions": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					},
+					"description": "Required ACL permissions. The group is hidden otherwise."
 				},
-				"icon": {
+				"condition": {
+					"type": [
+						"boolean",
+						"string"
+					],
+					"description": "Shown only when truthy: a boolean, a method name on the object or widget (`!` prefix negates), or a Mustache string rendered against the object."
+				},
+				"conditional_logic": {
+					"type": "array",
+					"description": "Show the group only when these conditions match, updated live in the form.",
+					"items": {
+						"type": "object",
+						"properties": {
+							"property": {
+								"type": "string"
+							},
+							"operator": {
+								"type": "string",
+								"enum": [
+									"==",
+									"===",
+									"=",
+									"is",
+									"!=",
+									"!==",
+									"!",
+									"not"
+								],
+								"default": "=="
+							},
+							"value": {}
+						}
+					}
+				},
+				"l10n_mode": {
+					"type": "string",
+					"examples": [
+						"loop_inputs",
+						"loop_groups"
+					]
+				},
+				"tab_css_classes": {
 					"type": "string"
 				},
-				"active": {
-					"type": "boolean"
+				"storage_property": {
+					"type": "string",
+					"description": "`structure` / `template-options` groups: ident of the property where the data is stored."
 				},
-				"show_title": {
-					"type": "boolean"
+				"display": {
+					"type": "string",
+					"enum": [
+						"group",
+						"card",
+						"seamless"
+					],
+					"description": "`structure` group: display mode."
 				},
-				"show_header": {
-					"type": "boolean"
+				"show_empty": {
+					"type": "boolean",
+					"description": "`structure` group: show the group when the structure has no data."
 				},
-				"template": {
-					"type": "string"
+				"template_property": {
+					"type": "string",
+					"default": "template_ident",
+					"description": "`template-options` group: property holding the selected template."
 				},
-				"type": {
-					"type": "string"
+				"controller_ident": {
+					"type": "string",
+					"description": "`template-options` group."
 				},
-				"priority": {
-					"type": "integer"
+				"group": {
+					"type": "string",
+					"description": "`attachment` group: attachment group ident stored in the join table. Use a different ident for each attachment group of a model."
+				},
+				"attachable_objects": {
+					"$ref": "../../common/attachable-objects.json"
+				},
+				"preset": {
+					"type": "string",
+					"description": "`attachment` group: name of a preset widget from the app config `attachments.widgets`."
+				},
+				"attachment_options": {
+					"type": "object",
+					"description": "`attachment` group.",
+					"properties": {
+						"show_header": {
+							"type": "boolean",
+							"description": "",
+							"default": true
+						},
+						"show_preview": {
+							"type": "boolean",
+							"description": "",
+							"default": false
+						},
+						"show_icon": {
+							"type": "boolean",
+							"description": "",
+							"default": true
+						},
+						"read_only": {
+							"type": "boolean",
+							"description": "",
+							"default": false
+						},
+						"header": {
+							"type": "string"
+						},
+						"preview": {
+							"type": "string"
+						}
+					}
 				}
 			}
 		}
-	]
+	],
+	"description": "Form group. Default type: `charcoal/admin/widget/form-group/generic`."
 }

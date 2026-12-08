@@ -1,0 +1,79 @@
+{
+    "$id": "charcoal-admin-list",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "title": "List",
+    "description": "Collection list, used by table widgets (`collection_ident`).",
+    "properties": {
+        "properties": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "Property idents shown as columns, in order."
+        },
+        "properties_options": {
+            "type": "object",
+            "description": "Options per column, merged over the property metadata. Keys must be the **camelCase** ident (`menuTitle`, not `menu_title`). `view_options` accepts `label`, `attr` (`width`, `class`…) and `truncate`.",
+            "additionalProperties": {
+                "$ref": "../property/property.json"
+            }
+        },
+        "orders": {
+            "description": "Orders: a list, or an object keyed by name (merged with `admin.list_orders`).",
+            "oneOf": [
+                {
+                    "type": "array",
+                    "items": {
+                        "$ref": "../common/order.json"
+                    }
+                },
+                {
+                    "type": "object",
+                    "additionalProperties": {
+                        "$ref": "../common/order.json"
+                    }
+                }
+            ]
+        },
+        "filters": {
+            "description": "Filters: a list, or an object keyed by name (merged with `admin.list_filters`).",
+            "oneOf": [
+                {
+                    "type": "array",
+                    "items": {
+                        "$ref": "../common/filter.json"
+                    }
+                },
+                {
+                    "type": "object",
+                    "additionalProperties": {
+                        "$ref": "../common/filter.json"
+                    }
+                }
+            ]
+        },
+        "pagination": {
+            "type": "object",
+            "properties": {
+                "num_per_page": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Rows per page. `0`: no pagination."
+                },
+                "page": {
+                    "type": "integer",
+                    "minimum": 1
+                }
+            }
+        },
+        "list_actions": {
+            "$ref": "./actions.json",
+            "description": "Buttons above the table (default: `create`). Merged with `admin.list_actions`."
+        },
+        "object_actions": {
+            "$ref": "./actions.json",
+            "description": "Buttons of each row (default: `edit`…). Merged with `admin.list_object_actions`."
+        }
+    }
+}

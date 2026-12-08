@@ -43,7 +43,7 @@ const args = process.argv.slice(2);
 const quiet = args.includes('--quiet');
 const schemaIndex = args.indexOf('--schema');
 const forcedSchema = schemaIndex >= 0 ? args[schemaIndex + 1] : null;
-const inputs = args.filter((arg, i) => !arg.startsWith('--') && i !== schemaIndex + 1);
+const inputs = args.filter((arg, i) => !arg.startsWith('--') && (schemaIndex < 0 || i !== schemaIndex + 1));
 
 if (!inputs.length) {
     console.error('Usage: node scripts/validate.mjs [--quiet] [--schema <schema.json>] <project-root | file | glob>...');
@@ -117,6 +117,7 @@ for (const { file, name: rawName, schemas } of jobs.sort((a, b) => a.file.locale
                 // Skip summary errors: the detail is already in the list.
                 if (['if', 'anyOf', 'oneOf', 'allOf'].includes(error.keyword)) continue;
                 const extra = error.params.additionalProperty
+                    ?? error.params.propertyName
                     ?? error.params.allowedValues?.join(', ')
                     ?? '';
                 messages.add(`[${schema}] ${error.instancePath || '/'} ${error.message}${extra ? `: ${extra}` : ''}`);

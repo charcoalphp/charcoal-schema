@@ -1,0 +1,38 @@
+{
+	"$id": "charcoal-admin-actions",
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"title": "Actions",
+	"description": "Actions keyed by ident, or a list of actions (with `ident`).",
+	"oneOf": [
+		{
+			"type": "object",
+			"additionalProperties": {
+				"anyOf": [
+					{
+						"$ref": "./action.json"
+					},
+					{
+						"type": "string",
+						"const": "|",
+						"description": "Separator."
+					}
+				]
+			}
+		},
+		{
+			"type": "array",
+			"items": {
+				"anyOf": [
+					{
+						"$ref": "./action.json"
+					},
+					{
+						"type": "string",
+						"const": "|",
+						"description": "Separator."
+					}
+				]
+			}
+		}
+	]
+}

@@ -1,10 +1,14 @@
 {
-    "$id": "charcoal-admin",
-    "$schema": "http://json-schema.org/draft-07/schema#",
+	"$id": "charcoal-admin",
+	"$schema": "http://json-schema.org/draft-07/schema#",
 	"type": "object",
 	"properties": {
 		"lists": {
-			"type": "object"
+			"type": "object",
+			"title": "Lists",
+			"additionalProperties": {
+				"$ref": "./list.json"
+			}
 		},
 		"forms": {
 			"type": "object",
@@ -17,9 +21,20 @@
 							"title": "Form Groups",
 							"patternProperties": {
 								".*": {
-									"$ref": "./forms/group.json"
+									"anyOf": [
+										{
+											"$ref": "./forms/group.json"
+										},
+										{
+											"type": [
+												"boolean",
+												"null"
+											]
+										}
+									]
 								}
-							}
+							},
+							"description": "Groups of the form, merged over `form_groups` entries with the same ident. Use `{}` to use a shared group as is; `false` or `null` removes it."
 						},
 						"sidebars": {
 							"type": "object",
@@ -28,7 +43,60 @@
 								".*": {
 									"$ref": "./forms/sidebar.json"
 								}
-							}
+							},
+							"description": "Sidebars of the form, merged over `form_sidebars` entries with the same ident."
+						},
+						"label": {
+							"allOf": [
+								{
+									"$ref": "../property/translatable-string.json"
+								}
+							],
+							"description": "Form label, used as the title of the edit page."
+						},
+						"group_display_mode": {
+							"type": "string",
+							"description": "`tab` shows groups as tabs.",
+							"examples": [
+								"tab",
+								"lang"
+							]
+						},
+						"l10n_mode": {
+							"type": "string",
+							"default": "loop_inputs",
+							"description": "`loop_inputs`: one input per language with a language switcher.",
+							"examples": [
+								"loop_inputs",
+								"loop_groups"
+							]
+						},
+						"hidden_properties": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							},
+							"description": "Properties added as hidden inputs."
+						},
+						"submit_label": {
+							"allOf": [
+								{
+									"$ref": "../property/translatable-string.json"
+								}
+							],
+							"description": "Label of the save button."
+						},
+						"next_url": {
+							"type": "string",
+							"description": "URL to go to after saving."
+						},
+						"allow_reload": {
+							"type": "boolean",
+							"description": ""
+						},
+						"force_page_reload": {
+							"type": "boolean",
+							"description": ""
 						}
 					}
 				}
@@ -50,7 +118,7 @@
 		},
 		"form_sidebars": {
 			"type": "object",
-			"title": "Form Groups",
+			"title": "Form Sidebars",
 			"patternProperties": {
 				".*": {
 					"$ref": "./forms/sidebar.json"
@@ -72,28 +140,96 @@
 									"$ref": "./widget.json"
 								}
 							}
+						},
+						"type": {
+							"type": "string",
+							"default": "charcoal/admin/widget/dashboard",
+							"examples": [
+								"charcoal/admin/widget/dashboard",
+								"charcoal/admin/widget/grid-stack-dashboard"
+							]
+						},
+						"title": {
+							"allOf": [
+								{
+									"$ref": "../property/translatable-string.json"
+								}
+							],
+							"description": "Page title."
+						},
+						"subtitle": {
+							"allOf": [
+								{
+									"$ref": "../property/translatable-string.json"
+								}
+							],
+							"description": "Page subtitle."
+						},
+						"search": {
+							"type": [
+								"boolean",
+								"object"
+							],
+							"description": "Collection dashboard: `false` hides the search bar, or search widget options."
 						}
-					}
+					},
+					"type": "object"
 				}
 			}
 		},
 		"default_form": {
-			"type": "string"
+			"type": "string",
+			"description": "Form used when no `form_ident` is given."
 		},
 		"default_list": {
-			"type": "string"
+			"type": "string",
+			"description": "List used by table widgets when no `collection_ident` is given."
 		},
 		"default_search_list": {
-			"type": "string"
+			"type": "string",
+			"description": "List used by the search."
 		},
 		"default_create_dashboard": {
-			"type": "string"
+			"type": "string",
+			"description": "Dashboard of the create page (`object/create`)."
 		},
 		"default_edit_dashboard": {
-			"type": "string"
+			"type": "string",
+			"description": "Dashboard of the edit page (`object/edit`)."
 		},
 		"default_collection_dashboard": {
-			"type": "string"
+			"type": "string",
+			"description": "Dashboard of the list page (`object/collection`)."
+		},
+		"default_quick_form": {
+			"type": "string",
+			"description": "Form used by quick forms (e.g. selectize create/edit) when no `form_ident` is given."
+		},
+		"default_export": {
+			"type": "string",
+			"description": "Export configuration ident."
+		},
+		"list_actions": {
+			"$ref": "./actions.json",
+			"description": "Shared list actions, merged into a list's `list_actions` entries with the same key."
+		},
+		"list_object_actions": {
+			"$ref": "./actions.json",
+			"description": "Shared row actions, merged into a list's `object_actions` entries with the same key."
+		},
+		"list_orders": {
+			"type": "object",
+			"additionalProperties": {
+				"$ref": "../common/order.json"
+			},
+			"description": "Shared orders, merged into a list's `orders` entries with the same key (the list must use a keyed object)."
+		},
+		"list_filters": {
+			"type": "object",
+			"additionalProperties": {
+				"$ref": "../common/filter.json"
+			},
+			"description": "Shared filters, merged into a list's `filters` entries with the same key (the list must use a keyed object)."
 		}
 	}
 }

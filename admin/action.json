@@ -1,6 +1,6 @@
 {
-    "$id": "charcoal-admin-action",
-    "$schema": "http://json-schema.org/draft-07/schema#",
+	"$id": "charcoal-admin-action",
+	"$schema": "http://json-schema.org/draft-07/schema#",
 	"type": "object",
 	"title": "Action",
 	"allOf": [
@@ -9,19 +9,127 @@
 		},
 		{
 			"properties": {
-				"condition": {
-					"type": "string"
+				"ident": {
+					"type": "string",
+					"description": "Action ident (when actions are a list)."
+				},
+				"label": {
+					"allOf": [
+						{
+							"$ref": "../property/translatable-string.json"
+						}
+					],
+					"description": "Label. Default: the model label `<ident>_item`, or the ident."
+				},
+				"url": {
+					"allOf": [
+						{
+							"$ref": "../property/translatable-string.json"
+						}
+					],
+					"description": "URL, rendered as Mustache against the object, e.g. `object/edit?obj_type={{objType}}&obj_id={{id}}`."
 				},
 				"priority": {
-					"type": "integer"
+					"type": "integer",
+					"description": "Sort order."
+				},
+				"active": {
+					"type": "boolean",
+					"description": "`false` hides the action.",
+					"default": true
+				},
+				"condition": {
+					"type": [
+						"boolean",
+						"string"
+					],
+					"description": "Shown only when truthy: a boolean, a method name on the object or widget (`!` prefix negates), or a Mustache string rendered against the object."
+				},
+				"permissions": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					},
+					"description": "Required ACL permissions."
 				},
 				"action_type": {
 					"type": "string",
-					"enum": [
+					"description": "Bootstrap color.",
+					"examples": [
 						"primary",
-						"warning",
+						"secondary",
+						"success",
 						"danger",
+						"warning",
+						"info",
+						"light",
 						"dark"
+					]
+				},
+				"button_type": {
+					"type": "string",
+					"description": "`submit` makes it the save button. Another value is used as `action_type`.",
+					"examples": [
+						"button",
+						"submit",
+						"reset",
+						"menu",
+						"action"
+					]
+				},
+				"icon": {
+					"type": "string"
+				},
+				"name": {
+					"type": "string"
+				},
+				"value": {
+					"type": "string"
+				},
+				"css_classes": {
+					"type": [
+						"string",
+						"array"
+					]
+				},
+				"show_label": {
+					"type": "boolean",
+					"description": "Show the label."
+				},
+				"split_button": {
+					"type": "boolean",
+					"description": "Render nested `actions` as a split button."
+				},
+				"data_attributes": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"properties": {
+							"key": {
+								"type": "string"
+							},
+							"value": {
+								"type": "string"
+							}
+						}
+					}
+				},
+				"extra_template": {
+					"type": "string"
+				},
+				"empty": {
+					"type": "boolean",
+					"description": "List actions: show when the list is empty."
+				},
+				"actions": {
+					"description": "Nested actions (dropdown). `false`: none.",
+					"anyOf": [
+						{
+							"$ref": "./actions.json"
+						},
+						{
+							"const": false
+						}
 					]
 				}
 			}
