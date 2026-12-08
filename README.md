@@ -10,14 +10,6 @@ Add the schemas to your Charcoal project as a development dependency:
 composer require --dev charcoal/charcoal-schema
 ```
 
-Until the package is on Packagist, add the repository to the project's `composer.json` first:
-
-```json
-"repositories": [
-    { "type": "vcs", "url": "https://github.com/charcoalphp/charcoal-schema.git" }
-]
-```
-
 The schemas are then in `vendor/charcoal/charcoal-schema/`, and the editor settings below use relative paths: commit them with the project so everyone gets completion.
 
 ## Configuration

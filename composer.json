@@ -3,6 +3,18 @@
     "description": "JSON Schemas for the metadata and config files of Charcoal projects (IDE completion and validation).",
     "type": "library",
     "keywords": ["charcoal", "json-schema", "metadata"],
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Locomotive",
+            "homepage": "https://locomotive.ca"
+        }
+    ],
+    "homepage": "https://github.com/charcoalphp/charcoal-schema",
+    "support": {
+        "issues": "https://github.com/charcoalphp/charcoal-schema/issues",
+        "source": "https://github.com/charcoalphp/charcoal-schema"
+    },
     "archive": {
         "exclude": ["/node_modules", "/scripts", "/package.json", "/package-lock.json", "/AGENTS.md", "/CLAUDE.md"]
     }
