@@ -184,35 +184,21 @@
 			"description": "Filesystems (Flysystem connections)."
 		},
 		"templates": {
-			"type": "array",
-			"items": {
-				"type": "object",
-				"properties": {
-					"active": {
-						"type": "boolean"
-					},
-					"value": {
-						"type": "string",
-						"description": "Template ident stored in the property."
-					},
-					"label": {
-						"$ref": "./property/translatable-string.json"
-					},
-					"template": {
-						"type": "string"
-					},
-					"controller": {
-						"type": "string"
-					},
-					"x0notes": {
-						"type": "string"
-					},
-					"class": {
-						"type": "string",
-						"description": "Class of a custom template."
+			"oneOf": [
+				{
+					"type": "array",
+					"items": {
+						"$ref": "#/definitions/template_choice"
 					}
+				},
+				{
+					"type": "object",
+					"additionalProperties": {
+						"$ref": "#/definitions/template_choice"
+					},
+					"description": "Keyed by template ident (the `value`, when left out)."
 				}
-			},
+			],
 			"description": "Templates available to the `template` property (CMS), in order."
 		},
 		"routes": {
@@ -501,6 +487,36 @@
 					"type": "integer",
 					"description": "Cache expiration in seconds",
 					"default": 604800
+				}
+			}
+		}
+	},
+	"definitions": {
+		"template_choice": {
+			"type": "object",
+			"properties": {
+				"active": {
+					"type": "boolean"
+				},
+				"value": {
+					"type": "string",
+					"description": "Template ident stored in the property."
+				},
+				"label": {
+					"$ref": "./property/translatable-string.json"
+				},
+				"template": {
+					"type": "string"
+				},
+				"controller": {
+					"type": "string"
+				},
+				"x0notes": {
+					"type": "string"
+				},
+				"class": {
+					"type": "string",
+					"description": "Class of a custom template."
 				}
 			}
 		}
