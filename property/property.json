@@ -41,8 +41,7 @@
                 "charcoal/admin/property/input/text",
                 "charcoal/admin/property/input/textarea",
                 "charcoal/admin/property/input/tinymce",
-                "charcoal/admin/property/input/tinymce/content",
-                "charcoal/admin/property/input/tinymce/minimal",
+                "charcoal/admin/property/input/tinymce/basic",
                 "charcoal/admin/property/input/url"
             ]
         },
@@ -82,13 +81,14 @@
             "type": "boolean"
         },
         "show_notes": {
+            "description": "Show the property `notes` in the admin form. `\"above\"` shows them above the input instead of below.",
             "oneOf": [
                 {
                     "type": "boolean"
                 },
                 {
                     "type": "string",
-                    "enum": ["above", "under"]
+                    "enum": ["above"]
                 }
             ]
         },
@@ -98,7 +98,6 @@
         "type": {
             "type": "string",
             "examples": [
-                "acl-role",
                 "boolean",
                 "date-time",
                 "embed",
@@ -272,9 +271,6 @@
                                 }
                             }
                         }
-                    },
-                    "structure_metadata": {
-                        "$ref": "./"
                     }
                 }
             },

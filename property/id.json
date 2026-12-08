@@ -7,22 +7,14 @@
     "properties": {
         "mode": {
             "type": "string",
+            "description": "How the ID is generated. Default: `auto-increment`.",
+            "default": "auto-increment",
             "enum": [
                 "auto-increment",
                 "custom",
-                "uniq",
+                "uniqid",
                 "uuid"
             ]
-        },
-        "minLength": {
-            "type": "number"
-        },
-        "maxLength": {
-            "type": "number"
-        },
-        "regexp": {
-            "type": "string",
-            "format": "regex"
         }
     }
 }

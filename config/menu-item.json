@@ -1,5 +1,5 @@
 {
-    "$id": "charcoal-config-menu",
+    "$id": "charcoal-config-menu-item",
     "$schema": "http://json-schema.org/draft-07/schema#",
 	"type": "object",
 	"properties": {

@@ -6,7 +6,8 @@
     "properties": {
         "public_access": {
             "type": "boolean",
-            "description": "If the public access is true (default) then the file will be stored in a public filesystem. If not, then it will be stored in a private (non-web-accessible) filesystem."
+            "default": false,
+            "description": "If the public access is true then the file will be stored in a public filesystem. If not (default), then it will be stored in a private (non-web-accessible) filesystem."
         },
         "upload_path": {
             "type": "string",
