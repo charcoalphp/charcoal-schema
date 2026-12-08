@@ -80,3 +80,19 @@ You may need to adjust the relative paths within the file.
       - `config/**/*.json`
    4. Admin Config (`config/admin.json`)
       - `config/admin/**/*.json`
+## Validating the schemas
+
+Requires Node 22+. Install once with `npm install`, then check real Charcoal files against the schemas:
+
+```sh
+# A project: files under metadata/ and config/ get the same schemas as in the IDE config
+npm run validate -- --quiet ~/Sites/my-project
+
+# Charcoal's own packages
+npm run validate -- --quiet ~/Sites/my-project/vendor/charcoal/charcoal/packages/*
+
+# Any files against one schema
+npm run validate -- --schema model.json "path/to/metadata/**/*.json"
+```
+
+Files that Charcoal accepts should validate. `*.local.json` files are skipped.

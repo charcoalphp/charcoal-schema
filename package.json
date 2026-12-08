@@ -1,0 +1,15 @@
+{
+    "name": "charcoal-schema",
+    "private": true,
+    "description": "JSON Schemas for Charcoal metadata and config files.",
+    "type": "module",
+    "scripts": {
+        "validate": "node scripts/validate.mjs"
+    },
+    "devDependencies": {
+        "ajv": "^8.17.1"
+    },
+    "engines": {
+        "node": ">=22"
+    }
+}
