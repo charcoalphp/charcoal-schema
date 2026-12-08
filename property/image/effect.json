@@ -2,7 +2,10 @@
     "$id": "charcoal-property-image-effect",
     "$schema": "http://json-schema.org/draft-07/schema#",
     "type": "object",
-    "description": "Image Effect",
+    "description": "Image Effect. Effects run in order. `save` ends a group of effects and saves the result; `condition` skips the remaining effects for some files.",
+    "required": [
+        "type"
+    ],
     "properties": {
         "type": {
             "type": "string",
@@ -10,42 +13,33 @@
                 "resize",
                 "crop",
                 "blur",
+                "sharpen",
+                "compression",
+                "format",
                 "dither",
                 "mirror",
-                "sharpen",
-                "save"
-            ]
-        },
-        "width": {
-            "type": ["string", "integer"]
-        },
-        "height": {
-            "type": ["string", "integer"]
-        },
-        "gravity": {
-            "type": "string",
-            "description": "The crop gravity",
-            "enum": [
-                "center",
-                "n",
-                "ne",
-                "e",
-                "se",
-                "s",
-                "sw",
-                "w",
-                "nw"
-            ]
+                "modulate",
+                "rotate",
+                "tint",
+                "sepia",
+                "threshold",
+                "revert",
+                "grayscale",
+                "autoorientation",
+                "mask",
+                "watermark",
+                "save",
+                "condition"
+            ],
+            "description": "Effect type."
         }
     },
-    "anyOf": [
+    "allOf": [
         {
             "if": {
                 "properties": {
                     "type": {
-                        "enum": [
-                            "resize"
-                        ]
+                        "const": "resize"
                     }
                 },
                 "required": [
@@ -54,18 +48,6 @@
             },
             "then": {
                 "properties": {
-                    "minWidth": {
-                        "type": "string"
-                    },
-                    "minHeight": {
-                        "type": "string"
-                    },
-                    "maxWidth": {
-                        "type": "string"
-                    },
-                    "maxHeight": {
-                        "type": "string"
-                    },
                     "mode": {
                         "type": "string",
                         "enum": [
@@ -78,19 +60,161 @@
                             "crop",
                             "fill",
                             "none"
-                        ]
+                        ],
+                        "default": "auto",
+                        "description": "Resize mode."
+                    },
+                    "size": {
+                        "type": "string",
+                        "description": "Size as an ImageMagick geometry string."
+                    },
+                    "width": {
+                        "type": [
+                            "integer",
+                            "string"
+                        ],
+                        "minimum": 0,
+                        "description": "Width, in pixels."
+                    },
+                    "height": {
+                        "type": [
+                            "integer",
+                            "string"
+                        ],
+                        "minimum": 0,
+                        "description": "Height, in pixels."
+                    },
+                    "min_width": {
+                        "type": [
+                            "integer",
+                            "string"
+                        ],
+                        "minimum": 0,
+                        "description": "Minimum width (`constraints` mode)."
+                    },
+                    "min_height": {
+                        "type": [
+                            "integer",
+                            "string"
+                        ],
+                        "minimum": 0,
+                        "description": "Minimum height (`constraints` mode)."
+                    },
+                    "max_width": {
+                        "type": [
+                            "integer",
+                            "string"
+                        ],
+                        "minimum": 0,
+                        "description": "Maximum width (`constraints` mode)."
+                    },
+                    "max_height": {
+                        "type": [
+                            "integer",
+                            "string"
+                        ],
+                        "minimum": 0,
+                        "description": "Maximum height (`constraints` mode)."
+                    },
+                    "gravity": {
+                        "type": "string",
+                        "enum": [
+                            "center",
+                            "n",
+                            "ne",
+                            "e",
+                            "se",
+                            "s",
+                            "sw",
+                            "w",
+                            "nw"
+                        ],
+                        "description": "Position of the image when cropping or filling.",
+                        "default": "center"
+                    },
+                    "background_color": {
+                        "type": "string",
+                        "description": "Fill color. Default: transparent."
+                    },
+                    "adaptive": {
+                        "type": "boolean",
+                        "default": false,
+                        "description": "Use adaptive resizing."
                     }
                 }
-            },
-            "else": false
+            }
         },
         {
             "if": {
                 "properties": {
                     "type": {
+                        "const": "crop"
+                    }
+                },
+                "required": [
+                    "type"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "width": {
+                        "type": [
+                            "integer",
+                            "string"
+                        ],
+                        "minimum": 0,
+                        "description": "Width, in pixels."
+                    },
+                    "height": {
+                        "type": [
+                            "integer",
+                            "string"
+                        ],
+                        "minimum": 0,
+                        "description": "Height, in pixels."
+                    },
+                    "x": {
+                        "type": "number",
+                        "description": "Horizontal offset.",
+                        "default": 0
+                    },
+                    "y": {
+                        "type": "number",
+                        "description": "Vertical offset.",
+                        "default": 0
+                    },
+                    "geometry": {
+                        "type": "string",
+                        "description": "ImageMagick geometry string, instead of width/height/x/y."
+                    },
+                    "gravity": {
+                        "type": "string",
                         "enum": [
-                            "blur"
-                        ]
+                            "center",
+                            "n",
+                            "ne",
+                            "e",
+                            "se",
+                            "s",
+                            "sw",
+                            "w",
+                            "nw"
+                        ],
+                        "description": "Position of the crop.",
+                        "default": "center"
+                    },
+                    "repage": {
+                        "type": "boolean",
+                        "default": false
+                    }
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "type": {
+                        "const": "blur"
                     }
                 },
                 "required": [
@@ -108,19 +232,37 @@
                             "motion",
                             "radial",
                             "soft"
-                        ]
+                        ],
+                        "default": "standard"
+                    },
+                    "radius": {
+                        "type": "number",
+                        "description": "Radius.",
+                        "default": 0
+                    },
+                    "sigma": {
+                        "type": "number",
+                        "description": "Sigma.",
+                        "default": 1
+                    },
+                    "channel": {
+                        "type": "string",
+                        "default": "all",
+                        "description": "Color channel."
+                    },
+                    "angle": {
+                        "type": "number",
+                        "description": "Angle (`motion` and `radial` modes).",
+                        "default": 0
                     }
                 }
-            },
-            "else": false
+            }
         },
         {
             "if": {
                 "properties": {
                     "type": {
-                        "enum": [
-                            "dither"
-                        ]
+                        "const": "sharpen"
                     }
                 },
                 "required": [
@@ -129,6 +271,108 @@
             },
             "then": {
                 "properties": {
+                    "mode": {
+                        "type": "string",
+                        "enum": [
+                            "standard",
+                            "adaptive",
+                            "unsharp"
+                        ],
+                        "default": "standard"
+                    },
+                    "radius": {
+                        "type": "number",
+                        "description": "Radius.",
+                        "default": 0
+                    },
+                    "sigma": {
+                        "type": "number",
+                        "description": "Sigma.",
+                        "default": 1
+                    },
+                    "amount": {
+                        "type": "number",
+                        "description": "Amount (`unsharp` mode).",
+                        "default": 1
+                    },
+                    "threshold": {
+                        "type": "number",
+                        "description": "Threshold (`unsharp` mode).",
+                        "default": 0.05
+                    },
+                    "channel": {
+                        "type": "string",
+                        "default": "all",
+                        "description": "Color channel."
+                    }
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "type": {
+                        "const": "compression"
+                    }
+                },
+                "required": [
+                    "type"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "quality": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100,
+                        "default": 100,
+                        "description": "Quality, from 0 to 100."
+                    }
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "type": {
+                        "const": "format"
+                    }
+                },
+                "required": [
+                    "type"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "format": {
+                        "type": "string",
+                        "enum": [
+                            "webp",
+                            "jpg",
+                            "jpeg"
+                        ],
+                        "description": "Output format."
+                    }
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "type": {
+                        "const": "dither"
+                    }
+                },
+                "required": [
+                    "type"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "colors": {
+                        "type": "integer",
+                        "default": 16
+                    },
                     "mode": {
                         "type": "string",
                         "enum": [
@@ -154,16 +398,13 @@
                         ]
                     }
                 }
-            },
-            "else": false
+            }
         },
         {
             "if": {
                 "properties": {
                     "type": {
-                        "enum": [
-                            "sharpen"
-                        ]
+                        "const": "mirror"
                     }
                 },
                 "required": [
@@ -172,25 +413,270 @@
             },
             "then": {
                 "properties": {
-                    "mode": {
+                    "axis": {
                         "type": "string",
                         "enum": [
-                            "standard",
-                            "adaptive",
-                            "unsharp"
-                        ]
+                            "x",
+                            "y"
+                        ],
+                        "default": "y"
                     }
                 }
-            },
-            "else": false
+            }
         },
         {
             "if": {
                 "properties": {
                     "type": {
+                        "const": "modulate"
+                    }
+                },
+                "required": [
+                    "type"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "hue": {
+                        "type": "number",
+                        "description": "Hue change, in percent.",
+                        "default": 0
+                    },
+                    "saturation": {
+                        "type": "number",
+                        "description": "Saturation change, in percent.",
+                        "default": 0
+                    },
+                    "luminance": {
+                        "type": "number",
+                        "description": "Luminance change, in percent.",
+                        "default": 0
+                    }
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "type": {
+                        "const": "rotate"
+                    }
+                },
+                "required": [
+                    "type"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "angle": {
+                        "type": "number",
+                        "description": "Angle, in degrees.",
+                        "default": 0
+                    },
+                    "background_color": {
+                        "type": "string",
+                        "description": "Fill color of the uncovered areas."
+                    }
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "type": {
+                        "const": "tint"
+                    }
+                },
+                "required": [
+                    "type"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "color": {
+                        "type": "string",
+                        "default": "rgb(0,0,0)"
+                    },
+                    "opacity": {
+                        "type": "number",
+                        "description": "Opacity, from 0 to 1.",
+                        "default": 0.5
+                    },
+                    "midtone": {
+                        "type": "boolean",
+                        "default": true
+                    }
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "type": {
+                        "const": "sepia"
+                    }
+                },
+                "required": [
+                    "type"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "threshold": {
+                        "type": "number",
+                        "description": "Threshold.",
+                        "default": 75
+                    }
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "type": {
+                        "const": "threshold"
+                    }
+                },
+                "required": [
+                    "type"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "threshold": {
+                        "type": "number",
+                        "description": "Threshold, from 0 to 1.",
+                        "default": 0.5
+                    }
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "type": {
+                        "const": "revert"
+                    }
+                },
+                "required": [
+                    "type"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "channel": {
+                        "type": "string",
+                        "default": "all",
+                        "description": "Color channel."
+                    }
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "type": {
+                        "const": "mask"
+                    }
+                },
+                "required": [
+                    "type"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "mask": {
+                        "type": "string",
+                        "description": "Path of the mask image."
+                    },
+                    "opacity": {
+                        "type": "number",
+                        "description": "Opacity, from 0 to 1."
+                    },
+                    "gravity": {
+                        "type": "string",
                         "enum": [
-                            "save"
-                        ]
+                            "center",
+                            "n",
+                            "ne",
+                            "e",
+                            "se",
+                            "s",
+                            "sw",
+                            "w",
+                            "nw"
+                        ],
+                        "description": "Position of the layer.",
+                        "default": "nw"
+                    },
+                    "x": {
+                        "type": "number",
+                        "description": "Horizontal offset.",
+                        "default": 0
+                    },
+                    "y": {
+                        "type": "number",
+                        "description": "Vertical offset.",
+                        "default": 0
+                    }
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "type": {
+                        "const": "watermark"
+                    }
+                },
+                "required": [
+                    "type"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "watermark": {
+                        "type": "string",
+                        "description": "Path of the watermark image."
+                    },
+                    "opacity": {
+                        "type": "number",
+                        "description": "Opacity, from 0 to 1."
+                    },
+                    "gravity": {
+                        "type": "string",
+                        "enum": [
+                            "center",
+                            "n",
+                            "ne",
+                            "e",
+                            "se",
+                            "s",
+                            "sw",
+                            "w",
+                            "nw"
+                        ],
+                        "description": "Position of the layer.",
+                        "default": "nw"
+                    },
+                    "x": {
+                        "type": "number",
+                        "description": "Horizontal offset.",
+                        "default": 0
+                    },
+                    "y": {
+                        "type": "number",
+                        "description": "Vertical offset.",
+                        "default": 0
+                    }
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "type": {
+                        "const": "save"
                     }
                 },
                 "required": [
@@ -200,19 +686,75 @@
             "then": {
                 "properties": {
                     "rename": {
-                        "type": "string"
-                    },
-                    "reset": {
-                        "type": "boolean"
+                        "type": "string",
+                        "description": "Rename the file (the property value changes). Placeholders: `{{filename}}`, `{{extension}}`, `{{basename}}`, `{{property}}`, `{{label}}`, `{{fallback}}`."
                     },
                     "copy": {
                         "type": "string",
-                        "default": "{{filename}}-1440x800.{{extension}}"
+                        "default": "{{filename}}-1440x800.{{extension}}",
+                        "description": "Save a copy under this name; the property value doesn't change. Same placeholders as `rename`."
+                    },
+                    "reset": {
+                        "type": "boolean",
+                        "default": false,
+                        "description": "Start the next group of effects from the original image."
                     }
                 }
-            },
-            "else": false
+            }
         },
-        true
+        {
+            "if": {
+                "properties": {
+                    "type": {
+                        "const": "condition"
+                    }
+                },
+                "required": [
+                    "type"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "condition": {
+                        "type": "string",
+                        "enum": [
+                            "ignore"
+                        ],
+                        "description": "`ignore`: skip the remaining effects for matching files."
+                    },
+                    "ignore": {
+                        "type": "string",
+                        "enum": [
+                            "extension",
+                            "mimetype"
+                        ],
+                        "description": "What to match the file on."
+                    },
+                    "extension": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "examples": [
+                            [
+                                "svg",
+                                "gif"
+                            ]
+                        ]
+                    },
+                    "mimetype": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "examples": [
+                            [
+                                "image/svg+xml"
+                            ]
+                        ]
+                    }
+                }
+            }
+        }
     ]
 }

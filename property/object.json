@@ -2,13 +2,20 @@
     "$id": "charcoal-property-object",
     "$schema": "http://json-schema.org/draft-07/schema#",
     "type": "object",
+    "description": "Object Property. Stores the ID of a related object. Column: same as the related model's key; `TEXT` if `multiple`.",
     "properties": {
-        "object_type": {
-            "type": "string"
+        "obj_type": {
+            "type": "string",
+            "description": "Object type of the related model, e.g. `charcoal/admin/user`. Required, but can be set by the model that uses an interface instead of the interface itself.",
+            "examples": [
+                "charcoal/admin/user",
+                "charcoal/cms/tag"
+            ]
         },
         "pattern": {
             "type": "string",
-            "default": "{{ name }}"
+            "default": "{{name}}",
+            "description": "Mustache pattern rendered on the related object, used as the label of choices and in displays."
         },
         "pagination": {
             "type": "object",
@@ -21,23 +28,49 @@
                     "description": "Set the page number",
                     "type": "integer"
                 }
-            }
+            },
+            "description": "Pagination of the choices."
         },
         "orders": {
-            "type": "array",
-            "items": {
-                "anyOf": [
-                    {"$ref": "../common/order.json"}
-                ]
-            }
+            "description": "Orders of the choices: a list, or an object keyed by name.",
+            "oneOf": [
+                {
+                    "type": "array",
+                    "items": {
+                        "$ref": "../common/order.json"
+                    }
+                },
+                {
+                    "type": "object",
+                    "additionalProperties": {
+                        "$ref": "../common/order.json"
+                    }
+                }
+            ]
         },
         "filters": {
-            "type": "array",
-            "items": {
-                "anyOf": [
-                    {"$ref": "../common/filter.json"}
-                ]
-            }
+            "description": "Filters of the choices: a list, or an object keyed by name.",
+            "oneOf": [
+                {
+                    "type": "array",
+                    "items": {
+                        "$ref": "../common/filter.json"
+                    }
+                },
+                {
+                    "type": "object",
+                    "additionalProperties": {
+                        "$ref": "../common/filter.json"
+                    }
+                }
+            ]
+        },
+        "dynamic_type_field": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "description": "Ident of another property that holds the object type (relation to more than one type)."
         }
     }
 }

@@ -1,0 +1,22 @@
+{
+    "$id": "charcoal-property-number",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "description": "Number Property. Column: `DOUBLE`. For integer steps, use the `step` option of the number input.",
+    "properties": {
+        "min": {
+            "type": [
+                "number",
+                "null"
+            ],
+            "description": "Minimum value."
+        },
+        "max": {
+            "type": [
+                "number",
+                "null"
+            ],
+            "description": "Maximum value."
+        }
+    }
+}

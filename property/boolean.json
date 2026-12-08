@@ -1,0 +1,27 @@
+{
+    "$id": "charcoal-property-boolean",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "description": "Boolean Property. Column: `TINYINT(1) UNSIGNED`. Cannot be `multiple`.",
+    "properties": {
+        "multiple": {
+            "const": false
+        },
+        "true_label": {
+            "allOf": [
+                {
+                    "$ref": "./translatable-string.json"
+                }
+            ],
+            "description": "Label of the `true` value. Default: \"True\"."
+        },
+        "false_label": {
+            "allOf": [
+                {
+                    "$ref": "./translatable-string.json"
+                }
+            ],
+            "description": "Label of the `false` value. Default: \"False\"."
+        }
+    }
+}

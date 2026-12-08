@@ -2,13 +2,31 @@
     "$id": "charcoal-property-model-structure",
     "$schema": "http://json-schema.org/draft-07/schema#",
     "type": "object",
-    "description": "Model-Structure Property",
+    "description": "Model-Structure Property (also `template-options`). Data described by its own metadata, edited with the structure widget (`\"input_type\": \"charcoal/admin/property/input/structure-widget\"`).",
+    "allOf": [
+        {
+            "$ref": "./structure.json"
+        }
+    ],
     "properties": {
         "structure_metadata": {
-            "$ref": "../model.json"
+            "allOf": [
+                {
+                    "$ref": "../model.json"
+                }
+            ],
+            "description": "Metadata of the structure: `properties`, `admin`, `default_data`…"
         },
         "structure_model_class": {
-            "type": "string"
+            "type": "string",
+            "description": "Model class or ident of the structure. Its metadata is used when no `structure_interfaces` are set. Default: `Charcoal\\Property\\Structure\\StructureModel`."
+        },
+        "structure_interfaces": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "Metadata idents merged as the structure, e.g. `[\"app/structure/link\"]`."
         }
     }
 }

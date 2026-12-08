@@ -1,20 +1,185 @@
 {
     "$id": "charcoal-model-property",
     "$schema": "http://json-schema.org/draft-07/schema#",
-    "description": "Charcoal Model Property",
+    "description": "Charcoal Model Property. Unknown keys are kept on the property and can be read by the admin input.",
     "type": "object",
-    "required": [],
     "properties": {
+        "type": {
+            "type": "string",
+            "description": "Property type. Resolved to `Charcoal\\Property\\<Type>Property` (`date-time` → `DateTimeProperty`); a class name also works. An unknown type falls back to a generic string property. There is no `integer` type: use `number`.",
+            "examples": [
+                "string",
+                "text",
+                "html",
+                "password",
+                "email",
+                "url",
+                "phone",
+                "number",
+                "boolean",
+                "date-time",
+                "id",
+                "object",
+                "multi-object",
+                "file",
+                "image",
+                "audio",
+                "video",
+                "color",
+                "lang",
+                "ip",
+                "sprite",
+                "structure",
+                "map-structure",
+                "model-structure",
+                "template",
+                "template-options",
+                "embed"
+            ]
+        },
+        "label": {
+            "allOf": [
+                {
+                    "$ref": "./translatable-string.json"
+                }
+            ],
+            "description": "Property label.",
+            "title": "Property Label"
+        },
+        "description": {
+            "allOf": [
+                {
+                    "$ref": "./translatable-string.json"
+                }
+            ],
+            "description": "Longer description, shown in admin forms (see `show_description`)."
+        },
+        "notes": {
+            "allOf": [
+                {
+                    "$ref": "./translatable-string.json"
+                }
+            ],
+            "description": "Help text shown near the input (see `show_notes`)."
+        },
+        "l10n": {
+            "type": "boolean",
+            "description": "Translatable: one value per language, stored in one column per language (`<ident>_<lang>`).",
+            "default": false
+        },
+        "multiple": {
+            "description": "Store a list of values. `true`, a number N (exactly N values) or an object (same as `multiple_options`). Default: `false`.",
+            "oneOf": [
+                {
+                    "type": "boolean"
+                },
+                {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                {
+                    "$ref": "#/definitions/multiple_options"
+                }
+            ]
+        },
+        "multiple_options": {
+            "$ref": "#/definitions/multiple_options"
+        },
+        "required": {
+            "type": "boolean",
+            "description": "The value must not be empty.",
+            "default": false
+        },
+        "unique": {
+            "type": "boolean",
+            "description": "Flag only: not validated in Charcoal 5.",
+            "default": false
+        },
+        "allow_null": {
+            "type": "boolean",
+            "description": "`false` adds `NOT NULL` to the column and rejects `null` values.",
+            "default": true
+        },
+        "storable": {
+            "type": "boolean",
+            "description": "`false`: no database column (virtual or computed property).",
+            "default": true
+        },
+        "active": {
+            "type": "boolean",
+            "description": "Inactive properties are ignored.",
+            "default": true
+        },
+        "hidden": {
+            "type": "boolean",
+            "description": "Render the property as a hidden input in admin forms.",
+            "default": false
+        },
+        "validatable": {
+            "type": "boolean",
+            "description": "Validate the value on save.",
+            "default": true
+        },
+        "sql_encoding": {
+            "type": "string",
+            "description": "Column encoding. `utf8mb4` expands to `CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`; any other value is used as-is.",
+            "examples": [
+                "utf8mb4"
+            ]
+        },
+        "choices": {
+            "type": "object",
+            "description": "Available values, keyed by value. Each choice is a label or an object with `label`, `value` (defaults to the key) and other keys used by the input (`color`, `icon`…). Used by selectable types (`string` family, `sprite`, `template`); ignored by `object` and `lang`.",
+            "additionalProperties": {
+                "anyOf": [
+                    {
+                        "$ref": "./translatable-string.json"
+                    },
+                    {
+                        "type": "boolean",
+                        "description": "`template` property: `true` picks the template of the same ident from the app config."
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "label": {
+                                "allOf": [
+                                    {
+                                        "$ref": "./translatable-string.json"
+                                    }
+                                ],
+                                "description": "Choice label. Defaults to the value."
+                            },
+                            "value": {
+                                "type": [
+                                    "string",
+                                    "number"
+                                ],
+                                "description": "Choice value. Defaults to the key."
+                            },
+                            "icon": {
+                                "type": "string"
+                            },
+                            "color": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                ]
+            }
+        },
         "input_type": {
             "type": "string",
+            "description": "Admin input. Defaults to the input of the property type (e.g. `text` for `string`).",
             "examples": [
                 "charcoal/admin/property/input/audio",
                 "charcoal/admin/property/input/audio-widget",
                 "charcoal/admin/property/input/checkbox",
-                "charcoal/admin/property/input/checkbox-color",
                 "charcoal/admin/property/input/checkbox-btn-group",
+                "charcoal/admin/property/input/checkbox-color",
                 "charcoal/admin/property/input/color-picker",
                 "charcoal/admin/property/input/date-time-picker",
+                "charcoal/admin/property/input/dual-select",
                 "charcoal/admin/property/input/email",
                 "charcoal/admin/property/input/file",
                 "charcoal/admin/property/input/hidden",
@@ -27,23 +192,49 @@
                 "charcoal/admin/property/input/permalink",
                 "charcoal/admin/property/input/phone",
                 "charcoal/admin/property/input/radio",
-                "charcoal/admin/property/input/radio-color",
                 "charcoal/admin/property/input/radio-btn-group",
+                "charcoal/admin/property/input/radio-color",
                 "charcoal/admin/property/input/range",
                 "charcoal/admin/property/input/readonly",
                 "charcoal/admin/property/input/readonly-select",
                 "charcoal/admin/property/input/select",
-                "charcoal/admin/property/input/dual-select",
                 "charcoal/admin/property/input/selectize",
                 "charcoal/admin/property/input/selectize/list",
+                "charcoal/admin/property/input/selectize/tags",
                 "charcoal/admin/property/input/structure-widget",
                 "charcoal/admin/property/input/switch",
+                "charcoal/admin/property/input/tabulator",
                 "charcoal/admin/property/input/text",
                 "charcoal/admin/property/input/textarea",
                 "charcoal/admin/property/input/tinymce",
                 "charcoal/admin/property/input/tinymce/basic",
-                "charcoal/admin/property/input/url"
+                "charcoal/admin/property/input/url",
+                "charcoal/admin/property/input/video"
             ]
+        },
+        "input_options": {
+            "type": "object",
+            "description": "Options passed to the input."
+        },
+        "display_type": {
+            "type": "string",
+            "description": "Admin display, used in lists and read-only views. Default: the type's display, else `charcoal/admin/property/display/text`.",
+            "examples": [
+                "charcoal/admin/property/display/boolean",
+                "charcoal/admin/property/display/choice",
+                "charcoal/admin/property/display/color-swatch",
+                "charcoal/admin/property/display/hierarchical",
+                "charcoal/admin/property/display/image",
+                "charcoal/admin/property/display/link",
+                "charcoal/admin/property/display/message",
+                "charcoal/admin/property/display/object",
+                "charcoal/admin/property/display/status",
+                "charcoal/admin/property/display/text"
+            ]
+        },
+        "view_options": {
+            "type": "object",
+            "description": "Display options, keyed by display type: `{\"charcoal/admin/property/display/text\": { … }}`."
         },
         "output_type": {
             "type": "string",
@@ -52,33 +243,64 @@
                 "display"
             ]
         },
-        "label": {
-            "allOf": [{ "$ref": "./translatable-string.json" }],
-            "title": "Property Label",
-            "description": "Property Label"
-        },
-        "l10n": {
-            "title": "l10n",
-            "description": "Determines if the property should be translatable.",
-            "type": "boolean"
-        },
-        "multiple": {
-            "oneOf": [
-                {"type": "boolean"},
+        "placeholder": {
+            "allOf": [
                 {
-                    "type": "object",
-                    "properties": {
-                        "min": { "type": "integer" },
-                        "max": { "type": "integer" }
-                    }
+                    "$ref": "./translatable-string.json"
                 }
+            ],
+            "description": "Input placeholder."
+        },
+        "read_only": {
+            "type": "boolean",
+            "description": "Read-only input."
+        },
+        "disabled": {
+            "type": "boolean",
+            "description": "Disabled input."
+        },
+        "input_class": {
+            "type": "string",
+            "description": "CSS class added to the input."
+        },
+        "input_prefix": {
+            "allOf": [
+                {
+                    "$ref": "./translatable-string.json"
+                }
+            ],
+            "description": "Text or HTML shown before the input."
+        },
+        "input_suffix": {
+            "allOf": [
+                {
+                    "$ref": "./translatable-string.json"
+                }
+            ],
+            "description": "Text or HTML shown after the input."
+        },
+        "input_mode": {
+            "type": "string",
+            "description": "HTML `inputmode` attribute.",
+            "examples": [
+                "text",
+                "decimal",
+                "numeric",
+                "tel",
+                "search",
+                "email",
+                "url"
             ]
         },
-        "notes": {
-            "allOf": [{ "$ref": "./translatable-string.json" }]
+        "show_label": {
+            "type": "boolean",
+            "description": "Show the label in admin forms.",
+            "default": true
         },
-        "required": {
-            "type": "boolean"
+        "show_description": {
+            "type": "boolean",
+            "description": "Show the description in admin forms.",
+            "default": true
         },
         "show_notes": {
             "description": "Show the property `notes` in the admin form. `\"above\"` shows them above the input instead of below.",
@@ -88,38 +310,25 @@
                 },
                 {
                     "type": "string",
-                    "enum": ["above"]
+                    "enum": [
+                        "above"
+                    ]
                 }
-            ]
-        },
-        "storable": {
-            "type": "boolean"
-        },
-        "type": {
-            "type": "string",
-            "examples": [
-                "boolean",
-                "date-time",
-                "embed",
-                "file",
-                "html",
-                "image",
-                "model-structure",
-                "number",
-                "object",
-                "string",
-                "text",
-                "url"
-            ]
+            ],
+            "default": true
         }
     },
-    "anyOf": [
+    "allOf": [
         {
             "if": {
                 "properties": {
                     "type": {
                         "enum": [
-                            "object"
+                            "string",
+                            "password",
+                            "email",
+                            "url",
+                            "phone"
                         ]
                     }
                 },
@@ -128,18 +337,15 @@
                 ]
             },
             "then": {
-                "anyOf": [
-                    {"$ref": "./object.json"}
-                ]
-            },
-            "else": false
+                "$ref": "./string.json"
+            }
         },
         {
             "if": {
                 "properties": {
                     "type": {
                         "enum": [
-                            "image"
+                            "text"
                         ]
                     }
                 },
@@ -148,16 +354,15 @@
                 ]
             },
             "then": {
-                "$ref": "./image/image.json"
-            },
-            "else": false
+                "$ref": "./text.json"
+            }
         },
         {
             "if": {
                 "properties": {
                     "type": {
                         "enum": [
-                            "file"
+                            "html"
                         ]
                     }
                 },
@@ -166,16 +371,15 @@
                 ]
             },
             "then": {
-                "$ref": "./file.json"
-            },
-            "else": false
+                "$ref": "./html.json"
+            }
         },
         {
             "if": {
                 "properties": {
                     "type": {
                         "enum": [
-                            "model-structure"
+                            "number"
                         ]
                     }
                 },
@@ -184,9 +388,42 @@
                 ]
             },
             "then": {
-                "$ref": "./model-structure.json"
+                "$ref": "./number.json"
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "type": {
+                        "enum": [
+                            "boolean"
+                        ]
+                    }
+                },
+                "required": [
+                    "type"
+                ]
             },
-            "else": false
+            "then": {
+                "$ref": "./boolean.json"
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "type": {
+                        "enum": [
+                            "date-time"
+                        ]
+                    }
+                },
+                "required": [
+                    "type"
+                ]
+            },
+            "then": {
+                "$ref": "./date-time.json"
+            }
         },
         {
             "if": {
@@ -203,8 +440,180 @@
             },
             "then": {
                 "$ref": "./id.json"
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "type": {
+                        "enum": [
+                            "object"
+                        ]
+                    }
+                },
+                "required": [
+                    "type"
+                ]
             },
-            "else": false
+            "then": {
+                "$ref": "./object.json"
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "type": {
+                        "enum": [
+                            "multi-object"
+                        ]
+                    }
+                },
+                "required": [
+                    "type"
+                ]
+            },
+            "then": {
+                "$ref": "./multi-object.json"
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "type": {
+                        "enum": [
+                            "file",
+                            "video"
+                        ]
+                    }
+                },
+                "required": [
+                    "type"
+                ]
+            },
+            "then": {
+                "$ref": "./file.json"
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "type": {
+                        "enum": [
+                            "image"
+                        ]
+                    }
+                },
+                "required": [
+                    "type"
+                ]
+            },
+            "then": {
+                "$ref": "./image/image.json"
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "type": {
+                        "enum": [
+                            "audio"
+                        ]
+                    }
+                },
+                "required": [
+                    "type"
+                ]
+            },
+            "then": {
+                "$ref": "./audio.json"
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "type": {
+                        "enum": [
+                            "color"
+                        ]
+                    }
+                },
+                "required": [
+                    "type"
+                ]
+            },
+            "then": {
+                "$ref": "./color.json"
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "type": {
+                        "enum": [
+                            "ip"
+                        ]
+                    }
+                },
+                "required": [
+                    "type"
+                ]
+            },
+            "then": {
+                "$ref": "./ip.json"
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "type": {
+                        "enum": [
+                            "sprite"
+                        ]
+                    }
+                },
+                "required": [
+                    "type"
+                ]
+            },
+            "then": {
+                "$ref": "./sprite.json"
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "type": {
+                        "enum": [
+                            "structure",
+                            "map-structure"
+                        ]
+                    }
+                },
+                "required": [
+                    "type"
+                ]
+            },
+            "then": {
+                "$ref": "./structure.json"
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "type": {
+                        "enum": [
+                            "model-structure",
+                            "template-options"
+                        ]
+                    }
+                },
+                "required": [
+                    "type"
+                ]
+            },
+            "then": {
+                "$ref": "./model-structure.json"
+            }
         },
         {
             "if": {
@@ -224,58 +633,33 @@
             },
             "then": {
                 "description": "Structure Widget",
-                "allOf": [
-                    {
-                        "$ref": "../admin/widget.json"
-                    },
-                    {
-                        "properties": {
-                            "structure_metadata": {
-                                "$ref": "../model.json"
-                            }
-                        }
-                    }
-                ]
-            },
-            "else": false
-        },
-        {
-            "if": {
-                "properties": {
-                    "input_type": {
-                        "enum": [
-                            "charcoal/admin/property/input/readonly-select",
-                            "charcoal/admin/property/input/select",
-                            "charcoal/admin/property/input/dual-select",
-                            "charcoal/admin/property/input/selectize",
-                            "charcoal/admin/property/input/selectize/list"
-                        ]
-                    }
+                "$ref": "../admin/widget.json"
+            }
+        }
+    ],
+    "definitions": {
+        "multiple_options": {
+            "type": "object",
+            "description": "Options for `multiple` values.",
+            "properties": {
+                "separator": {
+                    "type": "string",
+                    "default": ",",
+                    "description": "Separator used to store the values."
                 },
-                "required": [
-                    "input_type"
-                ]
-            },
-            "then": {
-                "properties": {
-                    "choices": {
-                        "type": "object",
-                        "patternProperties": {
-                            ".*": {
-                                "properties": {
-                                    "label": {
-                                        "allOf": [{ "$ref": "./translatable-string.json" }],
-                                        "title": "Choice Label",
-                                        "description": "Choice Label"
-                                    }
-                                }
-                            }
-                        }
-                    }
+                "min": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "default": 0,
+                    "description": "Minimum number of values. `0`: no limit."
+                },
+                "max": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "default": 0,
+                    "description": "Maximum number of values. `0`: no limit."
                 }
-            },
-            "else": false
-        },
-        true
-    ]
+            }
+        }
+    }
 }

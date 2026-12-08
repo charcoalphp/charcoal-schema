@@ -1,0 +1,25 @@
+{
+    "$id": "charcoal-property-audio",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "description": "Audio Property. Extends the file property.",
+    "allOf": [
+        {
+            "$ref": "./file.json"
+        }
+    ],
+    "properties": {
+        "min_length": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0,
+            "description": "Minimum length, in seconds. `0`: no limit."
+        },
+        "max_length": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0,
+            "description": "Maximum length, in seconds. `0`: no limit."
+        }
+    }
+}

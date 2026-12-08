@@ -11,19 +11,22 @@
         },
         "upload_path": {
             "type": "string",
-            "description": "The default upload path, relative to `base_url`, where the uploaded files will be stored."
+            "description": "Upload path, relative to the public path (with `public_access`) or the base path. A trailing slash is added.",
+            "default": "uploads/"
         },
         "filesystem": {
             "type": "string",
-            "description": "The default file system where the uploaded files will be stored."
+            "description": "Filesystem ident, used by links and the file manager.",
+            "default": "public"
         },
         "overwrite": {
             "type": "boolean",
-            "description": "If true, when a target file already exists on the filesystem it will be overwritten. If false, a new unique name will be generated (with a suffix)."
+            "description": "If true, when a target file already exists on the filesystem it will be overwritten. If false, a new unique name will be generated (with a suffix).",
+            "default": false
         },
         "accepted_mimetypes": {
             "type": "array",
-            "description": "List of accepted mimetypes. Leave empty to accept all types (no mimetype constraint).",
+            "description": "Accepted MIME types. Empty: all types (`image` and `audio` have their own defaults).",
             "uniqueItems": true,
             "items": {
                 "type": "string",
@@ -43,8 +46,24 @@
             }
         },
         "max_filesize": {
-            "type": ["number", "null"],
-            "description": "Maximum allowed file size, in bytes. If 0, null or empty, then there are no size constraint."
+            "type": [
+                "integer",
+                "string",
+                "null"
+            ],
+            "description": "Maximum file size, in bytes or as a PHP ini size (`\"10M\"`, `\"512K\"`). Default: the PHP upload limit.",
+            "examples": [
+                "2M",
+                "10M"
+            ]
+        },
+        "fallback_filename": {
+            "allOf": [
+                {
+                    "$ref": "./translatable-string.json"
+                }
+            ],
+            "description": "Used as `{{fallback}}` in rename patterns. Default: the property label."
         }
     }
 }

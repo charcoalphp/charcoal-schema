@@ -2,20 +2,49 @@
     "$id": "charcoal-property-image",
     "$schema": "http://json-schema.org/draft-07/schema#",
     "type": "object",
-    "description": "Image Property",
+    "description": "Image Property. Extends the file property. Default `accepted_mimetypes`: GIF, JPEG, PNG, SVG, WebP.",
+    "allOf": [
+        {
+            "$ref": "../file.json"
+        }
+    ],
     "properties": {
-        "public_access": {
-            "type": "boolean"
-        },
-        "upload_path": {
-            "type": "string"
-        },
         "apply_effects": {
+            "type": [
+                "string",
+                "boolean",
+                "null"
+            ],
+            "enum": [
+                "save",
+                "upload",
+                "never",
+                false,
+                null,
+                ""
+            ],
+            "default": "save",
+            "description": "When to apply `effects`: on object `save`, on `upload`, or `never` (same as `false`)."
+        },
+        "driver_type": {
             "type": "string",
-            "enum": ["save", "upload", "never"]
+            "enum": [
+                "imagick",
+                "imagemagick"
+            ],
+            "default": "imagick",
+            "description": "Image driver."
+        },
+        "effects": {
+            "type": "array",
+            "items": {
+                "$ref": "./effect.json"
+            },
+            "description": "Effects applied to the image, in order. A `save` effect ends a group and saves the result (`rename`, `copy`, `reset`)."
         },
         "sizes": {
             "type": "object",
+            "description": "Named variants of the image, used by the project's image presenter (`ImagePresenterTrait`), not by Charcoal itself. Each `pattern` should match the file written by a `copy` effect in `effects`. The `default` size is used when no size is asked for.",
             "default": {
                 "default": {
                     "pattern": "{{filename}}-1440x800.{{extension}}"
@@ -26,16 +55,25 @@
                     "type": "object",
                     "properties": {
                         "pattern": {
-                            "type": "string"
+                            "type": "string",
+                            "description": "File name of the variant. Placeholders: `{{filename}}`, `{{extension}}`."
                         }
                     }
                 }
             }
         },
-        "effects": {
-            "type": "array",
-            "items": {
-                "$ref": "./effect.json"
+        "default_size": {
+            "type": "string",
+            "description": "Key of `sizes` used when no size is asked for (instead of `default`). Read by the project's image presenter (`ImagePresenterTrait`), not by Charcoal."
+        },
+        "size": {
+            "type": "object",
+            "description": "Fixed size, used instead of `sizes`. Read by the project's image presenter (`ImagePresenterTrait`), not by Charcoal.",
+            "properties": {
+                "pattern": {
+                    "type": "string",
+                    "description": "File name of the variant. Placeholders: `{{filename}}`, `{{extension}}`."
+                }
             }
         }
     }

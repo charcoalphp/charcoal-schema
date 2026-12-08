@@ -1,0 +1,38 @@
+{
+    "$id": "charcoal-property-date-time",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "description": "Date-Time Property. Column: `DATETIME`. Cannot be `multiple`.",
+    "properties": {
+        "multiple": {
+            "const": false
+        },
+        "min": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "description": "Minimum date, any string `DateTime` can parse.",
+            "examples": [
+                "2000-01-01",
+                "now"
+            ]
+        },
+        "max": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "description": "Maximum date, any string `DateTime` can parse.",
+            "examples": [
+                "now",
+                "+1 year"
+            ]
+        },
+        "format": {
+            "type": "string",
+            "default": "Y-m-d H:i:s",
+            "description": "PHP `date()` format, used for display."
+        }
+    }
+}

@@ -1,0 +1,21 @@
+{
+    "$id": "charcoal-property-multi-object",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "description": "Multi-Object Property. Relations stored in a join table, not in a column.",
+    "properties": {
+        "allowed_types": {
+            "type": "object",
+            "description": "Allowed object types, keyed by object type, with their options.",
+            "additionalProperties": {
+                "type": "object"
+            }
+        },
+        "join_table": {
+            "type": "string",
+            "default": "charcoal_multi_objects",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+            "description": "Join table name."
+        }
+    }
+}

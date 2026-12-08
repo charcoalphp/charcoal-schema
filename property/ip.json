@@ -1,0 +1,23 @@
+{
+    "$id": "charcoal-property-ip",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "description": "IP Property. Cannot be `multiple` or `l10n`.",
+    "properties": {
+        "multiple": {
+            "const": false
+        },
+        "l10n": {
+            "const": false
+        },
+        "storage_mode": {
+            "type": "string",
+            "enum": [
+                "string",
+                "int"
+            ],
+            "default": "string",
+            "description": "`string`: `VARCHAR(15)` column. `int`: `BIGINT` column."
+        }
+    }
+}

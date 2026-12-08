@@ -1,0 +1,22 @@
+{
+    "$id": "charcoal-property-structure",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "description": "Structure Property (also `map-structure`). Free data, stored as JSON.",
+    "properties": {
+        "sql_type": {
+            "type": "string",
+            "enum": [
+                "TEXT",
+                "TINYTEXT",
+                "TINY",
+                "MEDIUMTEXT",
+                "MEDIUM",
+                "LONGTEXT",
+                "LONG"
+            ],
+            "default": "TEXT",
+            "description": "Column type."
+        }
+    }
+}

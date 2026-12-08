@@ -1,0 +1,22 @@
+{
+    "$id": "charcoal-property-html",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "description": "HTML Property. HTML is always allowed. Column: `LONGTEXT` by default.",
+    "allOf": [
+        {
+            "$ref": "./text.json"
+        }
+    ],
+    "properties": {
+        "long": {
+            "type": "boolean",
+            "default": true,
+            "description": "Use a `LONGTEXT` column."
+        },
+        "filesystem": {
+            "type": "string",
+            "description": "Filesystem used by the TinyMCE file manager."
+        }
+    }
+}

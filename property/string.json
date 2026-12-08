@@ -1,0 +1,34 @@
+{
+    "$id": "charcoal-property-string",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "description": "String Property (also `password`, `email`, `url`, `phone`). Column: `VARCHAR(max_length)`, or `TEXT` when longer than 255 or `multiple`.",
+    "properties": {
+        "min_length": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0,
+            "description": "Minimum length."
+        },
+        "max_length": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 255,
+            "description": "Maximum length. `0`: no limit. Default: `255` (`16` for `phone`)."
+        },
+        "regexp": {
+            "type": "string",
+            "description": "PHP regular expression the value must match, e.g. `/^[a-z]+$/`."
+        },
+        "allow_empty": {
+            "type": "boolean",
+            "default": true,
+            "description": "`false` rejects empty strings."
+        },
+        "allow_html": {
+            "type": "boolean",
+            "default": false,
+            "description": "`false` strips HTML tags from the value."
+        }
+    }
+}
