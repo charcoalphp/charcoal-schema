@@ -1,0 +1,9 @@
+{
+    "name": "charcoal/charcoal-schema",
+    "description": "JSON Schemas for the metadata and config files of Charcoal projects (IDE completion and validation).",
+    "type": "library",
+    "keywords": ["charcoal", "json-schema", "metadata"],
+    "archive": {
+        "exclude": ["/node_modules", "/scripts", "/package.json", "/package-lock.json", "/AGENTS.md", "/CLAUDE.md"]
+    }
+}

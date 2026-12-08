@@ -1,0 +1,42 @@
+{
+	"json.schemas": [
+		{
+			"fileMatch": [
+				"/metadata/**/models/**/*.json",
+				"/metadata/**/model/**/*.json",
+				"/metadata/**/objects/**/*.json",
+				"/metadata/**/object/**/*.json",
+				"/metadata/**/attachments/**/*.json",
+				"/metadata/**/attachment/**/*.json",
+				"/metadata/**/mixins/**/*.json",
+				"/metadata/**/mixin/**/*.json",
+				"/metadata/**/contracts/**/*.json",
+				"/metadata/**/contract/**/*.json",
+				"!/vendor/charcoal/charcoal-schema/**"
+			],
+			"url": "./vendor/charcoal/charcoal-schema/model.json"
+		},
+		{
+			"fileMatch": [
+				"/metadata/**/templates/**/*.json",
+				"/metadata/**/template/**/*.json",
+				"!/vendor/charcoal/charcoal-schema/**"
+			],
+			"url": "./vendor/charcoal/charcoal-schema/template.json"
+		},
+		{
+			"fileMatch": [
+				"/config/*.json",
+				"!/vendor/charcoal/charcoal-schema/**"
+			],
+			"url": "./vendor/charcoal/charcoal-schema/config.json"
+		},
+		{
+			"fileMatch": [
+				"/config/admin/**/*.json",
+				"!/vendor/charcoal/charcoal-schema/**"
+			],
+			"url": "./vendor/charcoal/charcoal-schema/config/admin.json"
+		}
+	]
+}

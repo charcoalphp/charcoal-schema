@@ -20,8 +20,7 @@ import Ajv from 'ajv';
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
-// Same mappings as the IDE config. A file can match more than one schema
-// (VSCode applies all of them).
+// Same mappings as the IDE config (docs/vscode-default-config.json).
 const mappings = [
     {
         schema: 'model.json',
@@ -32,7 +31,7 @@ const mappings = [
         schema: 'template.json',
         patterns: ['metadata/**/template/**/*.json', 'metadata/**/templates/**/*.json'],
     },
-    { schema: 'config.json', patterns: ['config/**/*.json'] },
+    { schema: 'config.json', patterns: ['config/*.json'] },
     { schema: 'config/admin.json', patterns: ['config/admin/**/*.json'] },
 ];
 
@@ -54,7 +53,7 @@ if (!inputs.length) {
 // file URL is used instead: relative `$ref` paths then resolve like in the IDE.
 const ajv = new Ajv({ allErrors: true, strict: false, validateFormats: false });
 const schemaFiles = globSync('**/*.json', { cwd: repo })
-    .filter((file) => !file.startsWith('node_modules') && !file.startsWith('docs') && !/^package(-lock)?\.json$/.test(file));
+    .filter((file) => !file.startsWith('node_modules') && !file.startsWith('docs') && !/^(package(-lock)?|composer)\.json$/.test(file));
 for (const file of schemaFiles) {
     const schema = JSON.parse(readFileSync(resolve(repo, file), 'utf8'));
     schema.$id = pathToFileURL(resolve(repo, file)).href;

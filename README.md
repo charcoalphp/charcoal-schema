@@ -2,84 +2,47 @@
 
 This schema can be used to provide code-completion and hints within your IDE.
 
-## Configuration
+## Installation
 
-### VSCode
+Add the schemas to your Charcoal project as a development dependency:
 
-You can add the following configuration to your VSCode settings.
+```sh
+composer require --dev charcoal/charcoal-schema
+```
 
-Replace all instances of `{PATH_TO_SCHEMAS}` with your system user.
+Until the package is on Packagist, add the repository to the project's `composer.json` first:
 
 ```json
-"json.schemas": [
-  {
-    "fileMatch": [
-      "/metadata/**/models/**/*.json",
-      "/metadata/**/model/**/*.json",
-      "/metadata/**/objects/**/*.json",
-      "/metadata/**/object/**/*.json",
-      "/metadata/**/attachments/**/*.json",
-      "/metadata/**/attachment/**/*.json",
-      "/metadata/**/mixins/**/*.json",
-      "/metadata/**/mixin/**/*.json",
-      "/metadata/**/contracts/**/*.json",
-      "/metadata/**/contract/**/*.json"
-    ],
-    "url": "file://{PATH_TO_SCHEMAS}/charcoal-schema/model.json"
-  },
-  {
-    "fileMatch": [
-      "/metadata/**/templates/**/*.json",
-      "/metadata/**/template/**/*.json"
-    ],
-    "url": "file://{PATH_TO_SCHEMAS}/charcoal-schema/template.json"
-  },
-  {
-    "fileMatch": [
-      "/config/**/*.json"
-    ],
-    "url": "file://{PATH_TO_SCHEMAS}/charcoal-schema/config.json"
-  },
-  {
-    "fileMatch": [
-      "/config/admin/**/*.json"
-    ],
-    "url": "file://{PATH_TO_SCHEMAS}/charcoal-schema/config/admin.json"
-  }
+"repositories": [
+    { "type": "vcs", "url": "https://github.com/charcoalphp/charcoal-schema.git" }
 ]
 ```
 
+The schemas are then in `vendor/charcoal/charcoal-schema/`, and the editor settings below use relative paths: commit them with the project so everyone gets completion.
+
+## Configuration
+
+| Schema | Files |
+|---|---|
+| `model.json` | `metadata/**/{model,models,object,objects,attachment,attachments,mixin,mixins,contract,contracts}/**/*.json` |
+| `template.json` | `metadata/**/{template,templates}/**/*.json` |
+| `config.json` | `config/*.json` (app config) |
+| `config/admin.json` | `config/admin/**/*.json` (parts of the `admin` key, loaded with `$this['admin']->addFile()`) |
+
+### VSCode
+
+Copy the `json.schemas` setting from [`docs/vscode-default-config.json`](docs/vscode-default-config.json) into the project's `.vscode/settings.json`. Relative `url` paths are resolved from the workspace folder.
+
 ### PHPStorm
-#### JSON Schema Config file
-Copy the `jsonSchemas.xml` to your project's `.idea` folder.
-You may need to adjust the relative paths within the file.
 
-#### Manual Configuration (optional)
+Copy `jsonSchemas.xml` to the project's `.idea` folder. Paths in it are relative to the project root.
 
-1. Open Settings
-2. Go to Languages & Frameworks ➡️ Schemas and DTDs ➡️ JSON Schema Mappings
-3. Add new schema
-4. Point Schema file or URL to the model.json file found in this package
-5. Set Schema version to 7
-6. Add mappings for:
-   1. Models (`model.json`)
-      - `metadata/**/models/**/*.json`
-      - `metadata/**/model/**/*.json`
-      - `metadata/**/objects/**/*.json`
-      - `metadata/**/object/**/*.json`
-      - `metadata/**/attachments/**/*.json`,
-      - `metadata/**/attachment/**/*.json`,
-      - `metadata/**/mixins/**/*.json`,
-      - `metadata/**/mixin/**/*.json`,
-      - `metadata/**/contracts/**/*.json`,
-      - `metadata/**/contract/**/*.json`
-   2. Templates (`template.json`)
-      - `metadata/**/templates/**/*.json`
-      - `metadata/**/template/**/*.json`
-   3. Config (`config.json`)
-      - `config/**/*.json`
-   4. Admin Config (`config/admin.json`)
-      - `config/admin/**/*.json`
+Or add the mappings by hand: Settings ➡️ Languages & Frameworks ➡️ Schemas and DTDs ➡️ JSON Schema Mappings. For each schema in the table above, add a mapping with schema version 7 and its file patterns.
+
+### Without Composer
+
+Clone this repository and use absolute paths instead, e.g. `"url": "file:///path/to/charcoal-schema/model.json"` in your VSCode user settings.
+
 ## Validating the schemas
 
 Requires Node 22+. Install once with `npm install`, then check real Charcoal files against the schemas:
