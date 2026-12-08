@@ -1,0 +1,57 @@
+{
+    "$id": "charcoal-config-route-action",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "description": "Action route. The key is the route path.",
+    "properties": {
+        "ident": {
+            "type": "string",
+            "description": "Route ident. Default: the key."
+        },
+        "route": {
+            "type": "string",
+            "description": "URL pattern (Slim / FastRoute syntax), e.g. `/news/{id:\\\\d+}`. Default: the key."
+        },
+        "controller": {
+            "type": "string",
+            "description": "Controller ident."
+        },
+        "methods": {
+            "type": "array",
+            "items": {
+                "type": "string",
+                "enum": [
+                    "GET",
+                    "POST",
+                    "PUT",
+                    "PATCH",
+                    "DELETE",
+                    "OPTIONS",
+                    "HEAD"
+                ]
+            },
+            "default": [
+                "GET"
+            ],
+            "description": "HTTP methods."
+        },
+        "groups": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "Route groups (Slim route group prefixes)."
+        },
+        "headers": {
+            "type": "object",
+            "additionalProperties": {
+                "type": "string"
+            },
+            "description": "HTTP headers added to the response."
+        },
+        "action_data": {
+            "type": "object",
+            "description": "Data set on the action controller."
+        }
+    }
+}

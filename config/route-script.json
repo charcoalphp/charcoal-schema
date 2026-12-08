@@ -1,0 +1,53 @@
+{
+    "$id": "charcoal-config-route-script",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "description": "Script route, run with `vendor/bin/charcoal <key>`.",
+    "properties": {
+        "ident": {
+            "type": "string",
+            "description": "Script ident, e.g. `charcoal/script/rename`."
+        },
+        "route": {
+            "type": "string",
+            "description": "URL pattern (Slim / FastRoute syntax), e.g. `/news/{id:\\\\d+}`. Default: the key."
+        },
+        "controller": {
+            "type": "string",
+            "description": "Controller ident."
+        },
+        "methods": {
+            "type": "array",
+            "items": {
+                "type": "string",
+                "enum": [
+                    "GET",
+                    "POST",
+                    "PUT",
+                    "PATCH",
+                    "DELETE",
+                    "OPTIONS",
+                    "HEAD"
+                ]
+            },
+            "default": [
+                "GET"
+            ],
+            "description": "HTTP methods."
+        },
+        "groups": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "Route groups (Slim route group prefixes)."
+        },
+        "headers": {
+            "type": "object",
+            "additionalProperties": {
+                "type": "string"
+            },
+            "description": "HTTP headers added to the response."
+        }
+    }
+}

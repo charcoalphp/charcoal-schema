@@ -1,6 +1,6 @@
 {
-    "$id": "charcoal-config-menu-item",
-    "$schema": "http://json-schema.org/draft-07/schema#",
+	"$id": "charcoal-config-menu-item",
+	"$schema": "http://json-schema.org/draft-07/schema#",
 	"type": "object",
 	"properties": {
 		"label": {
@@ -28,10 +28,18 @@
 			"type": "string"
 		},
 		"required_acl_permissions": {
-			"type": "array",
-			"items": {
-				"type": "string"
-			}
+			"description": "Required ACL permissions: a list, or a comma-separated string.",
+			"oneOf": [
+				{
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				{
+					"type": "string"
+				}
+			]
 		}
 	}
 }

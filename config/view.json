@@ -1,0 +1,73 @@
+{
+    "$id": "charcoal-config-view",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "title": "View",
+    "properties": {
+        "paths": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "Template folders, relative to the base path. The first match wins."
+        },
+        "default_engine": {
+            "type": "string",
+            "default": "mustache",
+            "description": "View engine used when a route doesn't set `engine`.",
+            "examples": [
+                "mustache",
+                "twig",
+                "php",
+                "php-mustache"
+            ]
+        },
+        "engines": {
+            "type": "object",
+            "properties": {
+                "mustache": {
+                    "type": "object",
+                    "properties": {
+                        "cache": {
+                            "type": [
+                                "string",
+                                "boolean",
+                                "null"
+                            ],
+                            "description": "Cache folder of the compiled templates, or `false`. Default: `../cache/mustache`."
+                        }
+                    }
+                },
+                "twig": {
+                    "type": "object",
+                    "properties": {
+                        "cache": {
+                            "type": [
+                                "string",
+                                "boolean",
+                                "null"
+                            ],
+                            "description": "Cache folder of the compiled templates, or `false`. Default: `../cache/twig`."
+                        }
+                    }
+                },
+                "php": {
+                    "type": "object"
+                },
+                "php-mustache": {
+                    "type": "object"
+                }
+            }
+        },
+        "use_cache": {
+            "type": "boolean",
+            "description": "Twig: cache compiled templates.",
+            "default": true
+        },
+        "strict_variables": {
+            "type": "boolean",
+            "description": "Twig: throw on undefined variables.",
+            "default": true
+        }
+    }
+}

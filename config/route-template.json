@@ -1,28 +1,100 @@
 {
-    "$id": "charcoal-config-route-template",
-    "$schema": "http://json-schema.org/draft-07/schema#",
+	"$id": "charcoal-config-route-template",
+	"$schema": "http://json-schema.org/draft-07/schema#",
 	"type": "object",
 	"properties": {
 		"ident": {
-			"type": "string"
+			"type": "string",
+			"description": "Route ident. Default: the key."
 		},
 		"route": {
-			"type": "string"
-		},
-		"template": {
-			"type": "string"
+			"type": "string",
+			"description": "URL pattern (Slim / FastRoute syntax), e.g. `/news/{id:\\\\d+}`. Default: the key."
 		},
 		"controller": {
-			"type": "string"
+			"type": "string",
+			"description": "Controller ident."
+		},
+		"methods": {
+			"type": "array",
+			"items": {
+				"type": "string",
+				"enum": [
+					"GET",
+					"POST",
+					"PUT",
+					"PATCH",
+					"DELETE",
+					"OPTIONS",
+					"HEAD"
+				]
+			},
+			"default": [
+				"GET"
+			],
+			"description": "HTTP methods."
+		},
+		"groups": {
+			"type": "array",
+			"items": {
+				"type": "string"
+			},
+			"description": "Route groups (Slim route group prefixes)."
+		},
+		"headers": {
+			"type": "object",
+			"additionalProperties": {
+				"type": "string"
+			},
+			"description": "HTTP headers added to the response."
+		},
+		"template": {
+			"type": "string",
+			"description": "Template (view) ident."
+		},
+		"engine": {
+			"type": "string",
+			"description": "View engine. Default: `view.default_engine`.",
+			"examples": [
+				"mustache",
+				"twig",
+				"php",
+				"php-mustache"
+			]
+		},
+		"template_data": {
+			"type": "object",
+			"description": "Data set on the template controller."
+		},
+		"redirect": {
+			"allOf": [
+				{
+					"$ref": "../property/translatable-string.json"
+				}
+			],
+			"description": "Redirect to this URL (or path) instead of rendering a template."
+		},
+		"redirect_mode": {
+			"type": "integer",
+			"minimum": 300,
+			"maximum": 399,
+			"default": 301,
+			"description": "HTTP status of the redirect."
+		},
+		"cache": {
+			"type": "boolean",
+			"description": "Cache the rendered page.",
+			"default": false
+		},
+		"cache_ttl": {
+			"type": "integer",
+			"minimum": 0,
+			"default": 0,
+			"description": "Cache lifetime, in seconds."
 		},
 		"route_controller": {
 			"type": "string"
-		},
-		"template_data": {
-			"type": "object"
-		},
-		"redirect": {
-			"type": "string"
 		}
-	}
+	},
+	"description": "Template route. The key is the route path."
 }
