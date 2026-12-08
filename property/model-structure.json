@@ -10,11 +10,15 @@
     ],
     "properties": {
         "structure_metadata": {
-            "allOf": [
-                {
-                    "$ref": "../model.json"
+            "type": "object",
+            "properties": {
+                "properties": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "$ref": "./property.json"
+                    }
                 }
-            ],
+            },
             "description": "Metadata of the structure: `properties`, `admin`, `default_data`…"
         },
         "structure_model_class": {
