@@ -237,21 +237,51 @@
 					]
 				},
 				"actions": {
-					"type": "object",
-					"additionalProperties": {
-						"$ref": "./config/route-action.json"
-					}
+					"description": "Routes keyed by path, or a list of routes (with `route` or `ident`).",
+					"oneOf": [
+						{
+							"type": "object",
+							"additionalProperties": {
+								"$ref": "./config/route-action.json"
+							}
+						},
+						{
+							"type": "array",
+							"items": {
+								"$ref": "./config/route-action.json"
+							}
+						}
+					]
 				},
 				"scripts": {
-					"type": "object",
-					"additionalProperties": {
-						"$ref": "./config/route-script.json"
-					}
+					"description": "Routes keyed by path, or a list of routes (with `route` or `ident`).",
+					"oneOf": [
+						{
+							"type": "object",
+							"additionalProperties": {
+								"$ref": "./config/route-script.json"
+							}
+						},
+						{
+							"type": "array",
+							"items": {
+								"$ref": "./config/route-script.json"
+							}
+						}
+					]
 				}
 			}
 		},
 		"routables": {
-			"type": "object"
+			"description": "Routable models. `false` turns off routing of models.",
+			"oneOf": [
+				{
+					"type": "object"
+				},
+				{
+					"const": false
+				}
+			]
 		},
 		"handlers": {
 			"type": "object",

@@ -20,7 +20,7 @@
 							"type": "string"
 						},
 						"preset": {
-							"type": "string"
+							"type": ["string", "null"]
 						},
 						"display": {
 							"type": "string",

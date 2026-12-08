@@ -128,45 +128,89 @@
             ]
         },
         "choices": {
-            "type": "object",
-            "description": "Available values, keyed by value. Each choice is a label or an object with `label`, `value` (defaults to the key) and other keys used by the input (`color`, `icon`…). Used by selectable types (`string` family, `sprite`, `template`); ignored by `object` and `lang`.",
-            "additionalProperties": {
-                "anyOf": [
-                    {
-                        "$ref": "./translatable-string.json"
-                    },
-                    {
-                        "type": "boolean",
-                        "description": "`template` property: `true` picks the template of the same ident from the app config."
-                    },
-                    {
-                        "type": "object",
-                        "properties": {
-                            "label": {
-                                "allOf": [
-                                    {
-                                        "$ref": "./translatable-string.json"
+            "description": "Available values: an object keyed by value, or a list of choice objects with `value`. Each choice is a label or an object with `label`, `value` (defaults to the key) and other keys used by the input (`color`, `icon`…). Used by selectable types (`string` family, `sprite`, `template`); ignored by `object` and `lang`.",
+            "oneOf": [
+                {
+                    "type": "object",
+                    "additionalProperties": {
+                        "anyOf": [
+                            {
+                                "$ref": "./translatable-string.json"
+                            },
+                            {
+                                "type": "boolean",
+                                "description": "`template` property: `true` picks the template of the same ident from the app config."
+                            },
+                            {
+                                "type": "object",
+                                "properties": {
+                                    "label": {
+                                        "allOf": [
+                                            {
+                                                "$ref": "./translatable-string.json"
+                                            }
+                                        ],
+                                        "description": "Choice label. Defaults to the value."
+                                    },
+                                    "value": {
+                                        "type": [
+                                            "string",
+                                            "number"
+                                        ],
+                                        "description": "Choice value. Defaults to the key."
+                                    },
+                                    "icon": {
+                                        "type": "string"
+                                    },
+                                    "color": {
+                                        "type": "string"
                                     }
-                                ],
-                                "description": "Choice label. Defaults to the value."
-                            },
-                            "value": {
-                                "type": [
-                                    "string",
-                                    "number"
-                                ],
-                                "description": "Choice value. Defaults to the key."
-                            },
-                            "icon": {
-                                "type": "string"
-                            },
-                            "color": {
-                                "type": "string"
+                                }
                             }
-                        }
+                        ]
                     }
-                ]
-            }
+                },
+                {
+                    "type": "array",
+                    "items": {
+                        "anyOf": [
+                            {
+                                "$ref": "./translatable-string.json"
+                            },
+                            {
+                                "type": "boolean",
+                                "description": "`template` property: `true` picks the template of the same ident from the app config."
+                            },
+                            {
+                                "type": "object",
+                                "properties": {
+                                    "label": {
+                                        "allOf": [
+                                            {
+                                                "$ref": "./translatable-string.json"
+                                            }
+                                        ],
+                                        "description": "Choice label. Defaults to the value."
+                                    },
+                                    "value": {
+                                        "type": [
+                                            "string",
+                                            "number"
+                                        ],
+                                        "description": "Choice value. Defaults to the key."
+                                    },
+                                    "icon": {
+                                        "type": "string"
+                                    },
+                                    "color": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                }
+            ]
         },
         "input_type": {
             "type": "string",
