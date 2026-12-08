@@ -72,11 +72,11 @@
 							]
 						},
 						"hidden_properties": {
-							"type": "array",
-							"items": {
-								"type": "string"
+							"type": "object",
+							"additionalProperties": {
+								"type": "object"
 							},
-							"description": "Properties added as hidden inputs."
+							"description": "Properties added to the form as hidden inputs, keyed by property ident. Each value holds form property options (`{}` for none). A list of idents throws an error."
 						},
 						"submit_label": {
 							"allOf": [
